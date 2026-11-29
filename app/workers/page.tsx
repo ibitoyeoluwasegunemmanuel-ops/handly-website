@@ -4,7 +4,7 @@ import { ArrowRight, TrendingUp, Wallet, UserCheck } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'For Workers – Earn on Your Terms | HANDLY',
-  description: 'Find work, build your reputation, and earn fair rates. Join skilled workers earning on HANDLY across Nigeria.',
+  description: 'Create a worker profile, present your skills, and respond to relevant job requests on HANDLY.',
 };
 
 export default function WorkersPage() {
