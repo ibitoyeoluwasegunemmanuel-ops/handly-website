@@ -9,45 +9,32 @@ interface ContactFormData {
 
 export async function POST(request: NextRequest) {
   try {
-    const body: ContactFormData = await request.json();
+    const body = (await request.json()) as Partial<ContactFormData>;
+    const name = typeof body.name === 'string' ? body.name.trim() : '';
+    const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
+    const subject = typeof body.subject === 'string' ? body.subject.trim() : '';
+    const message = typeof body.message === 'string' ? body.message.trim() : '';
 
-    // Validate input
-    if (!body.name || !body.email || !body.subject || !body.message) {
-      return NextResponse.json(
-        { error: 'Missing required fields' },
-        { status: 400 }
-      );
+    if (!name || !email || !subject || !message) {
+      return NextResponse.json({ error: 'Please complete all required fields.' }, { status: 400 });
     }
 
-    // Validate email format
+    if (name.length > 120 || email.length > 254 || subject.length > 160 || message.length > 5000) {
+      return NextResponse.json({ error: 'One or more fields are too long.' }, { status: 400 });
+    }
+
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(body.email)) {
-      return NextResponse.json(
-        { error: 'Invalid email format' },
-        { status: 400 }
-      );
+    if (!emailRegex.test(email)) {
+      return NextResponse.json({ error: 'Please enter a valid email address.' }, { status: 400 });
     }
 
-    // TODO: Implement email sending via Resend, SendGrid, or similar
-    // For now, log to console (in production, integrate with your email service)
-    console.log('Contact form submission:', {
-      timestamp: new Date().toISOString(),
-      ...body,
-    });
-
-    // Return success response
+    // Do not claim delivery until a real email or ticket provider is configured.
+    console.error('Contact form delivery is not configured; submission was not accepted.');
     return NextResponse.json(
-      {
-        success: true,
-        message: 'Your message has been received. We will get back to you soon.',
-      },
-      { status: 200 }
+      { error: 'Our contact inbox is not connected yet. Please email hello@handly.africa directly.' },
+      { status: 503 }
     );
-  } catch (error) {
-    console.error('Contact form error:', error);
-    return NextResponse.json(
-      { error: 'Failed to process your request' },
-      { status: 500 }
-    );
+  } catch {
+    return NextResponse.json({ error: 'Invalid request. Please try again.' }, { status: 400 });
   }
 }
