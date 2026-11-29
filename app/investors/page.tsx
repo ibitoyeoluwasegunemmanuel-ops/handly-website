@@ -16,10 +16,10 @@ export default function InvestorsPage() {
           <div className="max-w-3xl">
             <p className="text-sm font-semibold text-handly-600 uppercase tracking-widest mb-6">Investor Relations</p>
             <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-gray-900 tracking-tight leading-[1.05] mb-8">
-              The marketplace for Africa's services economy.
+              Building a better way to find and deliver local services.
             </h1>
             <p className="text-lg sm:text-xl text-gray-500 leading-relaxed max-w-2xl mb-10">
-              Live on iOS. An operational two-sided marketplace in a $100B addressable market with no dominant player — yet.
+              HANDLY is building a two-sided marketplace that helps people find trusted local service providers. We are opening conversations with strategic investors and partners.
             </p>
             <Link
               href="/contact"
@@ -38,9 +38,9 @@ export default function InvestorsPage() {
           <p className="text-sm font-semibold text-handly-600 uppercase tracking-widest mb-8">Current status</p>
           <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
             {[
-              'Live on the iOS App Store',
+              'Mobile app availability: confirm current store status',
               'Android launch in progress',
-              'Product operational end-to-end',
+              'Product development and marketplace operations',
               'Expanding across Nigeria',
               'Seeking strategic investors & partners',
             ].map((item) => (
@@ -59,7 +59,7 @@ export default function InvestorsPage() {
           <div className="max-w-2xl mb-16">
             <p className="text-sm font-semibold text-handly-600 uppercase tracking-widest mb-4">The opportunity</p>
             <h2 className="text-4xl sm:text-5xl font-bold text-gray-900 tracking-tight">
-              A massive market, still up for grabs.
+              A large, fragmented services economy.
             </h2>
           </div>
 
@@ -86,14 +86,14 @@ export default function InvestorsPage() {
           <div className="max-w-2xl mb-16">
             <p className="text-sm font-semibold text-handly-600 uppercase tracking-widest mb-4">Why HANDLY</p>
             <h2 className="text-4xl sm:text-5xl font-bold text-gray-900 tracking-tight">
-              Four reasons this compounds.
+              Why this problem matters.
             </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-14">
             {[
               {
-                title: 'First-mover at scale',
+                title: 'Local-market opportunity',
                 desc: 'No mature competitor is doing this across Africa. We\'re setting the standard while the market is still forming.',
               },
               {
@@ -151,61 +151,18 @@ export default function InvestorsPage() {
         </div>
       </section>
 
-      {/* Rounds */}
+      {/* Funding approach */}
       <section className="py-28 bg-gray-50/70">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="max-w-2xl mb-16">
-            <p className="text-sm font-semibold text-handly-600 uppercase tracking-widest mb-4">Funding</p>
-            <h2 className="text-4xl sm:text-5xl font-bold text-gray-900 tracking-tight">
-              Where the capital goes.
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {[
-              {
-                round: 'Series A',
-                amount: '$2M',
-                status: 'Raising now',
-                use: [
-                  'Product & mobile app development',
-                  'User acquisition in core markets',
-                  'Operations & support scaling',
-                  'Expansion to 3 new countries',
-                ],
-              },
-              {
-                round: 'Series B',
-                amount: '$10M',
-                status: 'Projected 2027',
-                use: [
-                  'Enterprise platform for organizations',
-                  'Pan-African regional expansion',
-                  'AI-powered matching engine',
-                  'Strategic partnerships & integrations',
-                ],
-              },
-            ].map((r) => (
-              <div key={r.round} className="rounded-3xl bg-white border border-gray-900/10 p-10">
-                <div className="flex items-start justify-between mb-8">
-                  <div>
-                    <p className="text-sm font-semibold text-handly-600 uppercase tracking-widest mb-2">{r.round}</p>
-                    <p className="text-5xl font-bold text-gray-900 tracking-tight">{r.amount}</p>
-                  </div>
-                  <span className="text-xs font-semibold px-3 py-1.5 rounded-full bg-handly-50 text-handly-700">
-                    {r.status}
-                  </span>
-                </div>
-                <ul className="space-y-3.5">
-                  {r.use.map((item) => (
-                    <li key={item} className="flex gap-3 text-[15px] text-gray-600">
-                      <span className="text-handly-600 font-bold shrink-0">→</span>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+          <div className="max-w-2xl">
+            <p className="text-sm font-semibold text-handly-600 uppercase tracking-widest mb-4">Funding approach</p>
+            <h2 className="text-4xl sm:text-5xl font-bold text-gray-900 tracking-tight">Capital tied to execution.</h2>
+            <p className="mt-6 text-[15px] leading-relaxed text-gray-500">
+              HANDLY is exploring strategic investment to strengthen the product, improve marketplace
+              operations, grow verified customer and worker participation, and expand responsibly.
+              Funding amount, valuation, and round structure will be shared directly with qualified
+              prospective investors once confirmed.
+            </p>
           </div>
         </div>
       </section>
@@ -220,7 +177,7 @@ export default function InvestorsPage() {
                 Let's talk.
               </h2>
               <p className="text-lg text-handly-100/80 mb-10">
-                We're raising our Series A. Request the deck or schedule a call with the founders.
+                We're speaking with potential investors and strategic partners. Contact us to discuss the opportunity and request further information.
               </p>
               <Link
                 href="/contact"
