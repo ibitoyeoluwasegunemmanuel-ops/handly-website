@@ -1,6 +1,6 @@
 'use client';
 
-import { TrendingUp, Users, Briefcase, Download, Zap, CheckCircle, Globe, DollarSign } from 'lucide-react';
+import { TrendingUp } from 'lucide-react';
 
 interface Metric {
   icon: React.ReactNode;
