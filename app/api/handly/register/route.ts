@@ -12,13 +12,13 @@ const REGISTER_PATHS = {
 
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json();
-    const role = body?.role as keyof typeof REGISTER_PATHS;
+    const body = (await request.json()) as Record<string, unknown>;
+    const role = body.role as keyof typeof REGISTER_PATHS;
     if (!role || !(role in REGISTER_PATHS)) {
       return NextResponse.json({ message: 'Choose a valid account type.' }, { status: 400 });
     }
 
-    const payload = { ...body };
+    const payload: Record<string, unknown> = { ...body };
     delete payload.role;
 
     const upstream = await handlyApiRequest(REGISTER_PATHS[role], {
