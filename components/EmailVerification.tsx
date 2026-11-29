@@ -91,7 +91,9 @@ export default function EmailVerification() {
           <h2 className="font-semibold text-gray-900">Email verification</h2>
           {loading ? (
             <p className="mt-1 text-sm text-gray-500">Checking your verification status…</p>
-          ) : status?.emailVerified ? (
+          ) : !status ? (
+            <p className="mt-1 text-sm text-gray-600">We could not load your verification status. Please sign in again and refresh this page.</p>
+          ) : status.emailVerified ? (
             <p className="mt-1 text-sm text-green-700">Your email address is verified.</p>
           ) : (
             <>
