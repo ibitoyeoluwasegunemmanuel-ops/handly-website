@@ -27,9 +27,10 @@ export async function POST(request: NextRequest) {
     });
     const result = await upstream.json().catch(() => ({}));
 
-    const response = NextResponse.json(result, { status: upstream.status });
-    if (upstream.ok && typeof result?.accessToken === 'string') {
-      response.cookies.set(HANDLY_SESSION_COOKIE, result.accessToken, {
+    const { accessToken, ...safeResult } = result ?? {};
+    const response = NextResponse.json(safeResult, { status: upstream.status });
+    if (upstream.ok && typeof accessToken === 'string') {
+      response.cookies.set(HANDLY_SESSION_COOKIE, accessToken, {
         httpOnly: true,
         secure: process.env.NODE_ENV === 'production',
         sameSite: 'lax',
