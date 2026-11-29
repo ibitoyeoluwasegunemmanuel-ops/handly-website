@@ -42,6 +42,8 @@ export default function Navigation() {
 
           {/* CTA */}
           <div className="hidden lg:flex items-center gap-3">
+            <Link href="/login" className="px-3 py-2 text-sm font-semibold text-gray-700 hover:text-gray-900">Log in</Link>
+            <Link href="/waitlist" className="px-4 py-2.5 rounded-full border border-handly-600 text-handly-700 text-sm font-semibold hover:bg-handly-50 transition-colors">Create account</Link>
             <a
               href="https://apps.apple.com/us/app/handly-app/id6778122913"
               target="_blank"
