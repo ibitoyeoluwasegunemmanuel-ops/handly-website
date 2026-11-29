@@ -1,141 +1,114 @@
 import { Metadata } from 'next';
-import { ArrowRight, Star } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Success Stories – HANDLY',
-  description: 'Real people, real earnings, real growth. Stories from the HANDLY community.',
+  title: 'How HANDLY Helps – Illustrative Use Cases',
+  description: 'Examples of how customers, skilled workers and businesses can use HANDLY.',
 };
 
-const stories = [
+const examples = [
   {
-    name: 'Chinedu Okafor',
-    role: 'Master Electrician',
-    location: 'Lagos, Nigeria',
-    initials: 'CO',
-    headline: '₦250K+/month',
-    story: 'Started with 2 jobs a week. Now gets 15+ requests daily and runs a team of 5 electricians across Lagos.',
-    quote: 'I went from struggling to find customers to having more work than I can handle.',
-    stat: '500+ jobs · 4.9★',
+    title: 'An electrician finding more customers',
+    role: 'Skilled worker',
+    location: 'Illustrative example',
+    description: 'An independent electrician creates a profile, lists services and service areas, responds to relevant job requests, and builds a reputation through completed work and customer reviews.',
+    outcome: 'A clearer way to get discovered and manage incoming work',
   },
   {
-    name: 'Amaka Obi',
-    role: 'Professional Cleaner',
-    location: 'Ibadan, Nigeria',
-    initials: 'AO',
-    headline: '₦180K+/month',
-    story: 'Cleaned homes through word of mouth before HANDLY gave her steady bookings and payment security.',
-    quote: 'The payment system is trustworthy, and clients communicate directly. That changed everything.',
-    stat: '250+ jobs · 4.8★',
+    title: 'A cleaner building repeat business',
+    role: 'Skilled worker',
+    location: 'Illustrative example',
+    description: 'A home-cleaning professional shares availability, reviews job details before accepting, and uses customer feedback to improve their profile and service.',
+    outcome: 'A more organised way to win and manage bookings',
   },
   {
-    name: 'James Adewale',
-    role: 'Plumber & Handyman',
-    location: 'Abuja, Nigeria',
-    initials: 'JA',
-    headline: '₦200K+/month',
-    story: 'Used to take whatever came his way. Now cherry-picks premium jobs with a 95% on-time completion rate.',
-    quote: 'HANDLY customers value quality. I charge fairly and they happily pay for reliability.',
-    stat: '350+ jobs · 4.9★',
+    title: 'A customer comparing service offers',
+    role: 'Customer',
+    location: 'Illustrative example',
+    description: 'A customer describes a plumbing or repair job, reviews responses from available professionals, and compares the details before choosing who to hire.',
+    outcome: 'More information before making a hiring decision',
   },
   {
-    name: 'Nkechi Okoro',
-    role: 'Fashion Designer',
-    location: 'Port Harcourt, Nigeria',
-    initials: 'NO',
-    headline: '₦220K+/month',
-    story: 'Started with custom orders from friends. HANDLY connected her with wholesale buyers — now she supplies 3 boutiques.',
-    quote: 'HANDLY opened doors I didn\'t know existed. From single orders to wholesale partnerships.',
-    stat: '25+ active clients · 4.9★',
+    title: 'A small business reaching new clients',
+    role: 'Business',
+    location: 'Illustrative example',
+    description: 'A local service business presents its offerings and contact information so potential customers can discover the business and enquire.',
+    outcome: 'An additional channel for discovery and enquiries',
   },
   {
-    name: 'Kelechi Nwosu',
-    role: 'Restaurant Owner',
-    location: 'Enugu, Nigeria',
-    initials: 'KN',
-    headline: '+50% revenue',
-    story: 'Listed his restaurant for catering. Doubled revenue through corporate contracts discovered on the platform.',
-    quote: 'HANDLY connected me with corporate clients I could never reach through traditional methods.',
-    stat: '20+ catering orders/month · 4.8★',
+    title: 'A technician showcasing specialist skills',
+    role: 'Skilled worker',
+    location: 'Illustrative example',
+    description: 'A technician adds service categories, work samples and relevant experience to help customers understand the work they can take on.',
+    outcome: 'A profile that communicates skills and experience',
   },
   {
-    name: 'Grace Adetayo',
-    role: 'Cook & Caterer',
-    location: 'Ibadan, Nigeria',
-    initials: 'GA',
-    headline: '₦160K+/month',
-    story: 'Left her corporate job after three months on HANDLY. More flexibility, more income, steady clients.',
-    quote: 'I quit my job after 3 months on HANDLY. Now I earn more than my salary — on my own terms.',
-    stat: '200+ jobs · 80% repeat clients',
+    title: 'A customer planning a home project',
+    role: 'Customer',
+    location: 'Illustrative example',
+    description: 'A customer posts a planned home project, reviews proposals and discusses the scope with a professional before agreeing on the work.',
+    outcome: 'A more structured way to organise planned work',
   },
 ];
 
 export default function SuccessStoriesPage() {
   return (
     <div className="bg-white">
-      {/* Hero */}
       <section className="pt-40 pb-16 lg:pt-48">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="max-w-3xl">
-            <p className="text-sm font-semibold text-handly-600 uppercase tracking-widest mb-6">Success stories</p>
+            <p className="text-sm font-semibold text-handly-600 uppercase tracking-widest mb-6">How HANDLY helps</p>
             <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-gray-900 tracking-tight leading-[1.05] mb-8">
-              Real people. Real growth.
+              Practical ways to find and provide services.
             </h1>
             <p className="text-lg sm:text-xl text-gray-500 leading-relaxed max-w-2xl">
-              From first jobs to full teams — how workers and businesses across Nigeria are building on HANDLY.
+              Explore examples of how customers, skilled workers and businesses can use HANDLY.
             </p>
-            <p className="text-sm text-gray-400 mt-6">
-              Stories are illustrative of member journeys on the platform.
+            <p className="text-sm text-gray-500 mt-6 border-l-2 border-handly-500 pl-4">
+              Transparency note: these are illustrative product scenarios, not verified customer testimonials, named users, earnings claims or measured platform results.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Stories */}
       <section className="pb-28">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {stories.map((s) => (
-              <article key={s.name} className="rounded-3xl border border-gray-900/10 p-9 flex flex-col">
-                <p className="text-3xl font-bold text-handly-600 tracking-tight mb-6">{s.headline}</p>
-                <p className="text-[15px] text-gray-500 leading-relaxed mb-6">{s.story}</p>
-                <p className="text-[15px] text-gray-700 leading-relaxed italic flex-1">&ldquo;{s.quote}&rdquo;</p>
-                <div className="flex items-center gap-3 mt-8 pt-7 border-t border-gray-900/5">
-                  <div className="w-10 h-10 rounded-full bg-handly-50 flex items-center justify-center shrink-0">
-                    <span className="text-[12px] font-bold text-handly-700">{s.initials}</span>
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-sm font-semibold text-gray-900">{s.name}</p>
-                    <p className="text-[13px] text-gray-500 truncate">{s.role} · {s.location}</p>
-                  </div>
+            {examples.map((example) => (
+              <article key={example.title} className="rounded-3xl border border-gray-900/10 p-8 flex flex-col">
+                <p className="text-xs font-semibold text-handly-600 uppercase tracking-widest mb-4">{example.role}</p>
+                <h2 className="text-xl font-bold text-gray-900 mb-4">{example.title}</h2>
+                <p className="text-[15px] text-gray-500 leading-relaxed flex-1">{example.description}</p>
+                <div className="mt-7 pt-6 border-t border-gray-900/5">
+                  <p className="text-xs text-gray-400 uppercase tracking-widest mb-2">Potential benefit</p>
+                  <p className="text-sm font-semibold text-gray-800">{example.outcome}</p>
+                  <p className="text-xs text-gray-400 mt-3">{example.location}</p>
                 </div>
-                <p className="text-xs text-gray-400 mt-3">{s.stat}</p>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* CTA */}
       <section className="pb-28">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="relative overflow-hidden rounded-[2.5rem] bg-handly-900 px-8 py-20 sm:px-16 text-center">
             <div className="absolute inset-0 bg-gradient-to-br from-handly-800 via-handly-900 to-[#031a17]" />
             <div className="relative max-w-2xl mx-auto">
               <h2 className="text-4xl sm:text-5xl font-bold text-white tracking-tight mb-6">
-                Your story starts here.
+                Explore HANDLY.
               </h2>
               <p className="text-lg text-handly-100/80 mb-10">
-                Join thousands of workers and businesses growing on HANDLY.
+                See how the platform can help you find services or connect with customers.
               </p>
-              <a
-                href="https://apps.apple.com/us/app/handly-app/id6778122913"
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href="/waitlist"
                 className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-white text-gray-900 rounded-full font-semibold hover:bg-handly-50 transition-all duration-300 hover:scale-[1.03] shadow-lg shadow-black/10"
               >
-                Download the App
+                Get early access
                 <ArrowRight size={18} />
-              </a>
+              </Link>
             </div>
           </div>
         </div>
