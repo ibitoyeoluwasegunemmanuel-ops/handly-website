@@ -85,6 +85,26 @@ export async function GET(
   context: { params: Promise<{ action: string }> },
 ) {
   const { action } = await context.params;
+
+  if (action === 'compliance') {
+    try {
+      const upstream = await fetch(getHandlyApiBaseUrl() + '/api/auth/compliance', {
+        headers: { accept: 'application/json' },
+        cache: 'no-store',
+        signal: AbortSignal.timeout(15000),
+      });
+      const data = await parseUpstream(upstream);
+      return NextResponse.json(data, { status: upstream.status });
+    } catch (error) {
+      const message = error instanceof Error ? error.message : '';
+      const status = message.includes('HANDLY_API_URL') ? 503 : 502;
+      return errorResponse(
+        status === 503 ? 'Website authentication is not configured yet.' : 'Could not load the HANDLY worker agreement.',
+        status,
+      );
+    }
+  }
+
   if (action !== 'me') return errorResponse('Unsupported authentication action.', 404);
 
   const token = await getHandlyAccessToken();
