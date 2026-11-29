@@ -1,94 +1,47 @@
 'use client';
-
+import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
-import { Menu, X } from 'lucide-react';
-
+import { ArrowUpRight, Menu, X } from 'lucide-react';
+const APP_STORE_URL = 'https://apps.apple.com/ng/app/handly-app/id6778122913';
+const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.handly.app';
 const links = [
-  { href: '/customers', label: 'For Customers' },
-  { href: '/workers', label: 'For Workers' },
-  { href: '/businesses', label: 'For Businesses' },
-  { href: '/about', label: 'About' },
-  { href: '/investors', label: 'Investors' },
+ { href: '/customers', label: 'For customers' },
+ { href: '/workers', label: 'For professionals' },
+ { href: '/businesses', label: 'For businesses' },
+ { href: '/#partnerships', label: 'Partnerships' },
+ { href: '/about', label: 'About' },
 ];
-
 export default function Navigation() {
-  const [isOpen, setIsOpen] = useState(false);
-
-  return (
-    <nav className="fixed inset-x-0 top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-900/5">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
-          {/* Logo */}
-          <Link href="/" className="flex items-center gap-2.5">
-            <div className="w-9 h-9 bg-handly-600 rounded-xl flex items-center justify-center">
-              <span className="text-white font-bold text-base">H</span>
-            </div>
-            <span className="font-bold text-lg tracking-tight text-gray-900">HANDLY</span>
-          </Link>
-
-          {/* Desktop Menu */}
-          <div className="hidden lg:flex items-center gap-9">
-            {links.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="text-[15px] font-medium text-gray-600 hover:text-gray-900 transition-colors"
-              >
-                {link.label}
-              </Link>
-            ))}
-          </div>
-
-          {/* CTA */}
-          <div className="hidden lg:flex items-center gap-3">
-            <a
-              href="https://apps.apple.com/us/app/handly-app/id6778122913"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-gray-900 text-white text-sm font-semibold rounded-full hover:bg-gray-800 transition-colors"
-            >
-              Download the app
-            </a>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <button
-            className="lg:hidden p-2 -mr-2"
-            onClick={() => setIsOpen(!isOpen)}
-            aria-label="Toggle menu"
-          >
-            {isOpen ? <X size={24} className="text-gray-900" /> : <Menu size={24} className="text-gray-900" />}
-          </button>
-        </div>
-
-        {/* Mobile Menu */}
-        {isOpen && (
-          <div className="lg:hidden pb-8 pt-2">
-            <div className="flex flex-col">
-              {links.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="py-3.5 text-lg font-medium text-gray-900 border-b border-gray-100"
-                  onClick={() => setIsOpen(false)}
-                >
-                  {link.label}
-                </Link>
-              ))}
-              <a
-                href="https://apps.apple.com/us/app/handly-app/id6778122913"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-6 inline-flex items-center justify-center px-5 py-3.5 bg-gray-900 text-white font-semibold rounded-full"
-                onClick={() => setIsOpen(false)}
-              >
-                Download the app
-              </a>
-            </div>
-          </div>
-        )}
+ const [isOpen, setIsOpen] = useState(false);
+ return (
+  <header className="site-header">
+   <nav aria-label="Main navigation" className="mx-auto flex h-[78px] max-w-[1440px] items-center justify-between px-5 sm:px-8 xl:px-12">
+    <Link href="/" className="flex shrink-0 items-center gap-3" aria-label="HANDLY home">
+     <Image src="/images/handly-mark.webp" alt="" width={48} height={48} priority className="h-11 w-11 rounded-[13px] object-contain" />
+     <span className="text-[21px] font-extrabold tracking-[-0.055em] text-[#073d33]">HANDLY</span>
+    </Link>
+    <div className="hidden items-center gap-8 lg:flex">
+     {links.map((link) => <Link key={link.href} href={link.href} className="nav-link">{link.label}</Link>)}
+    </div>
+    <div className="hidden items-center gap-3 lg:flex">
+     <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" className="button-dark">Get the app <ArrowUpRight size={16} /></a>
+    </div>
+    <button type="button" className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#dce9e3] text-[#073d33] lg:hidden" onClick={() => setIsOpen((open) => !open)} aria-label={isOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={isOpen}>
+     {isOpen ? <X size={21} /> : <Menu size={21} />}
+    </button>
+   </nav>
+   {isOpen && (
+    <div className="border-t border-[#e8f0eb] bg-white px-5 pb-6 pt-2 shadow-xl lg:hidden">
+     <div className="mx-auto flex max-w-[1440px] flex-col">
+      {links.map((link) => <Link key={link.href} href={link.href} onClick={() => setIsOpen(false)} className="border-b border-[#edf2ee] py-4 text-[15px] font-semibold text-[#193b32]">{link.label}</Link>)}
+      <div className="mt-5 grid grid-cols-2 gap-3">
+       <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" className="button-dark justify-center">App Store</a>
+       <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer" className="button-outline justify-center">Google Play</a>
       </div>
-    </nav>
-  );
+     </div>
+    </div>
+   )}
+  </header>
+ );
 }
