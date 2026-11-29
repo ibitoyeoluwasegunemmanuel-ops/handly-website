@@ -4,25 +4,17 @@ export function getOrganizationSchema() {
     '@type': 'Organization',
     name: 'HANDLY',
     url: 'https://handly.app',
-    logo: 'https://handly.app/logo.png',
     description: 'The operating system for services, workers, local businesses, and communities across Africa.',
-    sameAs: [
-      'https://twitter.com/HANDLYplatform',
-      'https://linkedin.com/company/handly',
-      'https://facebook.com/handlyafrica',
-    ],
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'Customer Service',
       email: 'hello@handly.app',
-      telephone: '+234-XXX-XXXX-XXXX',
     },
     founder: {
       '@type': 'Person',
-      name: 'HANDLY Team',
+      name: 'Ibitoye Oluwasegun Emmanuel',
     },
-    foundingDate: '2024',
-    areaServed: ['NG', 'GH', 'KE'],
+    areaServed: ['NG'],
     knowsAbout: ['Services Marketplace', 'Job Marketplace', 'Freelance Platform'],
   };
 }
@@ -50,11 +42,6 @@ export function getSoftwareApplicationSchema() {
     '@type': 'SoftwareApplication',
     name: 'HANDLY',
     applicationCategory: 'BusinessApplication',
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.6',
-      ratingCount: '5000',
-    },
     offers: [
       {
         '@type': 'Offer',
@@ -66,7 +53,7 @@ export function getSoftwareApplicationSchema() {
     url: 'https://handly.app',
     downloadUrl: [
       'https://play.google.com/store/apps/details?id=com.handly.app',
-      'https://apps.apple.com/app/handly/id1234567890',
+      'https://apps.apple.com/ng/app/handly-app/id6778122913',
     ],
     operatingSystem: ['Android', 'iOS'],
   };

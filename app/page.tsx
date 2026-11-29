@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowDownRight, ArrowRight, ArrowUpRight, BadgeCheck, BriefcaseBusiness, Building2, CarFront, Check, Handshake, House, Search, ShieldCheck, Sparkles, Truck, Users, WalletCards, Wrench } from 'lucide-react';
+import { ArrowDownRight, ArrowRight, ArrowUpRight, BadgeCheck, BriefcaseBusiness, Building2, CarFront, Check, Handshake, House, Search, ShieldCheck, Sparkles, Truck, WalletCards, Wrench } from 'lucide-react';
 
 const APP_STORE_URL = 'https://apps.apple.com/ng/app/handly-app/id6778122913';
 const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.handly.app';
