@@ -1,93 +1,78 @@
 # HANDLY Website
 
-Africa's freelancer platform - Modern responsive website built with Next.js, TypeScript, and Tailwind CSS.
+The HANDLY public website is built with Next.js, TypeScript and Tailwind CSS.
 
-## 🚀 Features
+## Architecture
 
-- **Modern Responsive Design** - Works seamlessly on mobile, tablet, and desktop
-- **Waitlist Management** - Email capture with state/city tracking and referral system
-- **Analytics Dashboard** - Admin panel to track waitlist growth and demographics
-- **Multiple Pages** - Home, About, How It Works, Blog, FAQ, Careers, Contact, Community
-- **Supabase Integration** - Secure database for waitlist entries
-- **Social Integration** - WhatsApp, Telegram, Twitter, LinkedIn links
-- **SEO Optimized** - Proper meta tags and structured content
-- **Performance** - Fast loading with optimized assets
+- **Website hosting:** Vercel
+- **Main API:** NestJS on Railway
+- **Main database:** PostgreSQL on Railway
+- **Mobile app:** Flutter
+- **Account source of truth:** The existing HANDLY API and its PostgreSQL `users` table
 
-## 📋 Pages
+The website's registration routes proxy to the existing API at `https://handly-production.up.railway.app`. New website registrations therefore use the same user database and account system as the mobile app. Do not create a separate Supabase user database.
 
-- **Homepage** (`/`) - Hero section, features, stats counter, testimonials, CTA
-- **Waitlist** (`/waitlist`) - Join waitlist with state/city selection
-- **About** (`/about`) - Company mission, values, team
-- **How It Works** (`/how-it-works`) - Step-by-step guides for customers and workers
-- **FAQ** (`/faq`) - Frequently asked questions
-- **Blog** (`/blog`) - Blog posts and insights
-- **Testimonials** (`/testimonials`) - Success stories
-- **Contact** (`/contact`) - Contact form and methods
-- **Careers** (`/careers`) - Job listings and team info
-- **Community** (`/community`) - Community channels and events
-- **Admin** (`/admin`) - Analytics dashboard (password protected)
+## Main pages
 
-## 🛠️ Tech Stack
+- `/` — Homepage
+- `/customers` — Customer information
+- `/workers` — Worker information
+- `/businesses` — Business information
+- `/waitlist` — Legacy URL, now presents direct account registration
+- `/investors` — Investor information
+- `/company` — Company overview
+- `/roadmap` — Product roadmap
+- `/traction` — Metrics overview
+- `/contact` — Direct email and WhatsApp support
+- `/admin` — Temporarily unavailable until secure server-side admin authentication is connected
 
-- **Framework**: Next.js 15+ with App Router
-- **Language**: TypeScript
-- **Styling**: Tailwind CSS
-- **Database**: Supabase (PostgreSQL)
-- **Icons**: Lucide React
-- **Deployment Ready**: Vercel, AWS, or any Node.js host
+## Local development
 
-## 🚀 Quick Start
-
-### Prerequisites
-- Node.js 18+
-- npm or yarn
-
-### Installation
+Requirements: Node.js and npm.
 
 ```bash
-# Install dependencies
 npm install
-
-# Create environment file
 cp .env.example .env.local
-
-# Add your configuration to .env.local
-
-# Run development server
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Configure the API origin in `.env.local` and in the HANDLY Vercel project:
 
-## 📊 Database Setup
-
-Create a `waitlist` table in Supabase:
-
-```sql
-CREATE TABLE waitlist (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  email VARCHAR(255) NOT NULL UNIQUE,
-  phone VARCHAR(20) NOT NULL,
-  type VARCHAR(50) NOT NULL,
-  state VARCHAR(100),
-  city VARCHAR(100),
-  referral_code VARCHAR(50),
-  referred_by VARCHAR(255),
-  created_at TIMESTAMP DEFAULT now()
-);
+```env
+HANDLY_API_URL=https://handly-production.up.railway.app
 ```
 
-## 🔐 Admin Dashboard
+## Account registration
 
-Access at `/admin` with password: `handly2024`
+The website proxies registration requests to the existing NestJS API:
 
-## 🚀 Deployment
+- `POST /auth/register/customer`
+- `POST /auth/register/worker`
+- `POST /auth/register/business`
 
-```bash
-npm run build
-npm start
-```
+Worker categories and the compliance agreement are loaded from the API. The access token is stored in an HTTP-only cookie by the website's server route.
 
----
+See [AUTHENTICATION_SETUP.md](./AUTHENTICATION_SETUP.md) for the integration details.
 
-Built with ❤️ for Africa
+## Legacy Supabase code
+
+The repository still contains old Supabase waitlist and metrics code from an earlier website implementation. It is not the source of truth for HANDLY accounts and its migrations must not be applied to the Railway production database. Remove or replace the remaining legacy Supabase metrics integration as part of the next cleanup pass.
+
+## Current limitations
+
+- Website login and account profile pages are not complete yet.
+- Website email/phone OTP verification UI is not complete yet.
+- Contact support is available at `handlysupport@gmail.com` and WhatsApp `+234 907 653 0908`.
+- The old contact-form delivery endpoint remains disabled until an email/ticket provider is configured.
+- The admin dashboard remains locked until secure server-side admin authentication is connected.
+- Metrics display only verified data; unavailable figures should not be estimated.
+
+## Verification before launch
+
+1. Confirm the website's Vercel environment has `HANDLY_API_URL` set correctly.
+2. Verify the API's CORS and health status (website API proxy avoids browser CORS for registration).
+3. Create a controlled test customer account and confirm it appears in the same app backend.
+4. Test worker and business registration with valid data.
+5. Verify the resulting account can sign in to the HANDLY mobile app.
+6. Run `npm run type-check` and `npm run build`.
+7. Confirm the Vercel deployment is READY before announcing changes as live.

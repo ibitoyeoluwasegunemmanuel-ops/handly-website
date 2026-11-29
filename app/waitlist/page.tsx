@@ -1,59 +1,64 @@
 import { Metadata } from 'next';
 import WaitlistForm from '@/components/WaitlistForm';
+import { UserPlus, ShieldCheck, Smartphone } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Join HANDLY Waitlist - Africa\'s Freelancer Platform',
-  description: 'Join the HANDLY waitlist and be among the first to get access when we launch.',
+  title: 'Create Your HANDLY Account',
+  description: 'Create your HANDLY customer, worker, or business account using the same account system as the mobile app.',
 };
+
+const benefits = [
+  {
+    icon: <UserPlus size={20} className="text-handly-600" />,
+    title: 'One HANDLY account',
+    desc: 'Your website registration creates an account in the same system used by the HANDLY mobile app.',
+  },
+  {
+    icon: <ShieldCheck size={20} className="text-handly-600" />,
+    title: 'Role-based onboarding',
+    desc: 'Choose customer, worker, or business and complete the details required for that account type.',
+  },
+  {
+    icon: <Smartphone size={20} className="text-handly-600" />,
+    title: 'Continue in the app',
+    desc: 'Use the same email and password to sign in to HANDLY on your phone.',
+  },
+];
 
 export default function WaitlistPage() {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-          {/* Left Side - Info */}
+    <div className="bg-white">
+      <section className="pt-36 pb-24 lg:pt-44">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 items-start gap-16 px-6 lg:grid-cols-2 lg:px-8">
           <div>
-            <h1 className="text-4xl font-bold text-gray-900 mb-6">Join the Revolution</h1>
-            <p className="text-lg text-gray-700 mb-8">
-              Be among the first to experience HANDLY, Africa's most innovative freelancer platform.
+            <p className="mb-6 text-sm font-semibold uppercase tracking-widest text-handly-600">Join HANDLY</p>
+            <h1 className="mb-8 text-5xl font-bold leading-[1.05] tracking-tight text-gray-900 sm:text-6xl">
+              Create your account.
+              <br />
+              <span className="text-handly-600">Get started.</span>
+            </h1>
+            <p className="mb-12 max-w-md text-lg leading-relaxed text-gray-500">
+              Create a HANDLY account as a customer, worker, or business. Your details are saved in HANDLY's existing account system.
             </p>
-
-            <div className="space-y-6">
-              {[
-                {
-                  icon: '✨',
-                  title: 'Early Bird Benefits',
-                  description: 'Early members get special perks and exclusive features'
-                },
-                {
-                  icon: '🎯',
-                  title: 'Personalized Support',
-                  description: 'Get help from our team as we launch and grow'
-                },
-                {
-                  icon: '🌍',
-                  title: 'Pan-African Opportunity',
-                  description: 'Connect with clients and freelancers across Africa'
-                },
-              ].map((item, index) => (
-                <div key={index} className="flex gap-4">
-                  <div className="text-2xl flex-shrink-0">{item.icon}</div>
+            <div className="space-y-8">
+              {benefits.map((item) => (
+                <div key={item.title} className="flex gap-5">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-handly-50">{item.icon}</div>
                   <div>
-                    <h3 className="font-semibold text-gray-900 mb-1">{item.title}</h3>
-                    <p className="text-gray-600 text-sm">{item.description}</p>
+                    <h3 className="text-[15px] font-bold text-gray-900">{item.title}</h3>
+                    <p className="mt-0.5 text-sm text-gray-500">{item.desc}</p>
                   </div>
                 </div>
               ))}
             </div>
           </div>
-
-          {/* Right Side - Form */}
-          <div className="bg-white p-8 rounded-lg shadow-lg border border-gray-200">
-            <h2 className="text-2xl font-bold text-gray-900 mb-6">Get Early Access</h2>
+          <div className="rounded-[2rem] border border-gray-900/10 p-8 sm:p-10">
+            <h2 className="mb-2 text-xl font-bold text-gray-900">Create a HANDLY account</h2>
+            <p className="mb-8 text-sm text-gray-500">All required fields are marked with an asterisk.</p>
             <WaitlistForm />
           </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 }
