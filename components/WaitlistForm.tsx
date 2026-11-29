@@ -96,8 +96,8 @@ export default function WaitlistForm({ defaultType, onSuccess }: WaitlistFormPro
       };
 
       await getOrCreateUser({
-        email: formData.email,
-        phone: formData.phone,
+        email: formData.email.trim().toLowerCase(),
+        phone: formData.phone.trim(),
         role: roleMap[formData.type as keyof typeof roleMap],
         state: formData.state,
         isFromApp: false,
