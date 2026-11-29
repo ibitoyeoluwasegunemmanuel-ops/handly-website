@@ -68,6 +68,8 @@ export default function Navigation() {
         {isOpen && (
           <div className="lg:hidden pb-8 pt-2">
             <div className="flex flex-col">
+              <Link href="/login" className="py-3.5 text-lg font-medium text-gray-900 border-b border-gray-100" onClick={() => setIsOpen(false)}>Log in</Link>
+              <Link href="/waitlist" className="py-3.5 text-lg font-medium text-gray-900 border-b border-gray-100" onClick={() => setIsOpen(false)}>Create account</Link>
               {links.map((link) => (
                 <Link
                   key={link.href}
