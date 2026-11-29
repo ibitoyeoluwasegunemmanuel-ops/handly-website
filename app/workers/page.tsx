@@ -21,7 +21,7 @@ export default function WorkersPage() {
               <span className="text-handly-600">Your income.</span>
             </h1>
             <p className="text-lg sm:text-xl text-gray-500 leading-relaxed max-w-2xl mb-10">
-              Get discovered by thousands of customers, set your own rates, and build a reputation that keeps the work coming.
+              Create a profile, present your skills, respond to relevant job requests, and build your reputation.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <a
@@ -51,8 +51,8 @@ export default function WorkersPage() {
                 <p className="text-sm text-gray-500 mt-1">Set your own rates</p>
               </div>
               <div>
-                <p className="text-3xl font-bold text-gray-900 tracking-tight">Weekly</p>
-                <p className="text-sm text-gray-500 mt-1">Payouts to your bank</p>
+                <p className="text-3xl font-bold text-gray-900 tracking-tight">Your terms</p>
+                <p className="text-sm text-gray-500 mt-1">Confirm payment terms</p>
               </div>
             </div>
           </div>
@@ -73,7 +73,7 @@ export default function WorkersPage() {
               {
                 icon: <UserCheck size={22} className="text-handly-600" />,
                 title: 'Get discovered fast',
-                desc: 'Your profile reaches thousands of nearby customers actively looking for your exact skills.',
+                desc: 'Your profile helps customers understand your skills and the services you offer.',
               },
               {
                 icon: <TrendingUp size={22} className="text-handly-600" />,
@@ -82,8 +82,8 @@ export default function WorkersPage() {
               },
               {
                 icon: <Wallet size={22} className="text-handly-600" />,
-                title: 'Paid safely, weekly',
-                desc: 'Secure payments with fast weekly withdrawals straight to your bank account.',
+                title: 'Agree payment terms',
+                desc: 'Confirm payment arrangements and timing with the customer before accepting work.',
               },
             ].map((item) => (
               <div key={item.title}>
@@ -136,7 +136,7 @@ export default function WorkersPage() {
                 Start earning today.
               </h2>
               <p className="text-lg text-handly-100/80 mb-10">
-                Join skilled workers across Nigeria building sustainable income on HANDLY.
+                Create your HANDLY worker profile and explore opportunities.
               </p>
               <a
                 href="https://apps.apple.com/us/app/handly-app/id6778122913"
@@ -147,7 +147,7 @@ export default function WorkersPage() {
                 Download the App
                 <ArrowRight size={18} />
               </a>
-              <p className="text-sm text-handly-100/60 mt-6">Available on iOS · Android coming soon</p>
+              <p className="text-sm text-handly-100/60 mt-6">Check the app store for current availability.</p>
             </div>
           </div>
         </div>
