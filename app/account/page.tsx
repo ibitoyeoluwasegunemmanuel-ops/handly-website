@@ -10,11 +10,17 @@ export default async function AccountPage() {
   const token = cookieStore.get(HANDLY_SESSION_COOKIE)?.value;
   if (!token) redirect('/login');
 
+  let response: Response;
+  try {
+    response = await handlyApiRequest('/auth/me', { method: 'GET' }, token);
+  } catch {
+    redirect('/login');
+  }
+
+  if (!response.ok) redirect('/login');
+
   let profile: Record<string, unknown>;
   try {
-    const response = await handlyApiRequest('/auth/me', { method: 'GET' }, token);
-    if (response.status === 401) redirect('/login');
-    if (!response.ok) throw new Error('Could not load account');
     const data = await response.json();
     profile = (data?.user && typeof data.user === 'object' ? data.user : data) as Record<string, unknown>;
   } catch {
