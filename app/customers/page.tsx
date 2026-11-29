@@ -49,8 +49,8 @@ export default function CustomersPage() {
                 <p className="text-sm text-gray-500 mt-1">Offers to compare</p>
               </div>
               <div>
-                <p className="text-3xl font-bold text-gray-900 tracking-tight">Worker profiles</p>
-                <p className="text-sm text-gray-500 mt-1">Review profiles</p>
+                <p className="text-3xl font-bold text-gray-900 tracking-tight">Compare</p>
+                <p className="text-sm text-gray-500 mt-1">Available offers</p>
               </div>
             </div>
           </div>
