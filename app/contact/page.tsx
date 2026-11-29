@@ -1,10 +1,9 @@
 import { Metadata } from 'next';
-import ContactForm from '@/components/ContactForm';
 import { Mail, MessageCircle } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Contact – HANDLY',
-  description: 'Get in touch with the HANDLY team. We respond within one business day.',
+  description: 'Contact HANDLY support by email or WhatsApp.',
 };
 
 const whatsappUrl = 'https://wa.me/2349076530908';
@@ -72,11 +71,23 @@ export default function ContactPage() {
               </div>
             </div>
 
-            {/* Right: form */}
+            {/* Direct contact options */}
             <div>
-              <div className="rounded-[2rem] border border-gray-900/10 p-8 sm:p-10">
-                <h2 className="text-xl font-bold text-gray-900 mb-8">Send us a message</h2>
-                <ContactForm />
+              <div className="rounded-[2rem] border border-gray-900/10 bg-gray-50 p-8 sm:p-10">
+                <h2 className="text-2xl font-bold text-gray-900">How can we help?</h2>
+                <p className="mt-3 text-gray-600 leading-relaxed">
+                  Choose the channel that works best for you. Our support team can help with account questions, jobs, worker profiles and general enquiries.
+                </p>
+                <div className="mt-8 grid gap-4">
+                  <a href="mailto:handlysupport@gmail.com" className="inline-flex items-center justify-center gap-3 rounded-xl bg-handly-600 px-6 py-4 font-semibold text-white transition-colors hover:bg-handly-700">
+                    <Mail size={19} /> Email HANDLY Support
+                  </a>
+                  <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-3 rounded-xl border border-gray-300 bg-white px-6 py-4 font-semibold text-gray-900 transition-colors hover:border-handly-600 hover:text-handly-700">
+                    <MessageCircle size={19} /> Chat on WhatsApp
+                  </a>
+                </div>
+                <p className="mt-6 text-sm text-gray-500">Email: handlysupport@gmail.com</p>
+                <p className="mt-1 text-sm text-gray-500">Phone / WhatsApp: +234 907 653 0908</p>
               </div>
             </div>
           </div>
