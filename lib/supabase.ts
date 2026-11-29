@@ -21,23 +21,18 @@ export async function addToWaitlist(data: {
 }) {
   if (!supabase) throw new Error('Supabase not configured');
 
-  const { data: result, error } = await supabase
+  const { error } = await supabase
     .from('waitlist')
-    .insert([
-      {
-        email: data.email,
-        phone: data.phone,
-        type: data.type,
-        state: data.state,
-        city: data.city,
-        referred_by: data.referredBy,
-      },
-    ])
-    .select('*')
-    .single();
+    .insert({
+      email: data.email.trim().toLowerCase(),
+      phone: data.phone.trim(),
+      type: data.type,
+      state: data.state.trim(),
+      city: data.city.trim(),
+      referred_by: data.referredBy?.trim() || null,
+    });
 
   if (error) throw error;
-  return result;
 }
 
 export async function getWaitlistStats() {
