@@ -80,8 +80,8 @@ export default function WaitlistForm({ defaultType, onSuccess }: WaitlistFormPro
     try {
       // Add to waitlist
       await addToWaitlist({
-        email: formData.email,
-        phone: formData.phone,
+        email: formData.email.trim().toLowerCase(),
+        phone: formData.phone.trim(),
         type: formData.type as 'customer' | 'worker' | 'business',
         state: formData.state,
         city: formData.city,
@@ -126,7 +126,7 @@ export default function WaitlistForm({ defaultType, onSuccess }: WaitlistFormPro
     } catch (err) {
       const message = err instanceof Error ? err.message : 'Failed to join waitlist';
       if (message.includes('duplicate')) {
-        setError('This email is already on the waitlist');
+        setError('This email or phone number may already be registered. Please contact our team if you need help.');
       } else {
         setError(message);
       }
@@ -146,10 +146,10 @@ export default function WaitlistForm({ defaultType, onSuccess }: WaitlistFormPro
       <div className="p-6 bg-handly-50 border border-handly-200 rounded-lg">
         <h3 className="text-lg font-semibold text-handly-900 mb-2">Success! 🎉</h3>
         <p className="text-handly-700 mb-4">
-          You've been added to the HANDLY waitlist. We'll notify you when we launch!
+          You've been added to the HANDLY waitlist. Our team can use the contact details you provided to follow up.
         </p>
         <p className="text-sm text-handly-600">
-          Check your email for more details and how to track your referral.
+          We have not enabled automatic email confirmations yet.
         </p>
       </div>
     );
