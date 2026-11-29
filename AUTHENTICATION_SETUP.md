@@ -1,57 +1,58 @@
-# HANDLY Supabase Setup and Security Status
+# HANDLY Website Account Integration
 
-## Current architecture
+## Source of truth
 
-- **Vercel** hosts the Next.js website.
-- **Supabase** is the intended PostgreSQL database and authentication platform.
-- **Railway** is not required for the current website and should not be introduced unless a separate backend worker/service needs it.
+The HANDLY mobile app and website must use the same account database.
 
-## Database migrations
+- **Mobile app:** Flutter
+- **Main API:** NestJS, deployed on Railway
+- **Main database:** PostgreSQL attached to the Railway project
+- **Website:** Next.js, deployed on Vercel
+- **Account identity:** The API's existing `users` table and JWT authentication
 
-Run the SQL files in `supabase/migrations/` in filename order in the HANDLY Supabase project:
+The Railway workspace currently contains a live project named `zonal-benevolence`, with a live `handly` API service and a live `Postgres` service. The API service deploys from `ibitoyeoluwasegunemmanuel-ops/handly`, branch `main`, root directory `/backend`. Its public API origin is `https://handly-production.up.railway.app`.
 
-1. `000_create_waitlist_table.sql` — creates the waitlist table and permits public submissions only.
-2. `001_create_users_table.sql` — creates internal user profile records.
-3. `002_create_metrics_table.sql` — creates internal metrics records and the latest metrics view.
-4. `003_create_waitlist_users_mapping.sql` — creates the waitlist-to-user mapping table.
-5. `004_secure_internal_tables.sql` — enables RLS and revokes public access to internal identity, metrics and mapping tables.
+Supabase is **not** the source of truth for HANDLY accounts. The older Supabase waitlist/authentication files in this website repository are legacy code and must not be applied to the Railway production database. Do not create duplicate user records in Supabase.
 
-The migrations are committed to GitHub, but have **not** been applied to a live HANDLY Supabase project. Do not assume the production database is ready until the project is identified, migrations are applied, and a test submission is verified.
+## Website registration endpoints
 
-## Public waitlist behavior
+The website server proxies requests to the existing API, so browser requests do not depend on the Railway CORS allowlist:
 
-The website uses the Supabase publishable/anon key in the browser. This key is expected to be public; it is not a service-role secret.
+- `GET /categories` — current service taxonomy for worker registration
+- `GET /auth/compliance` — current worker compliance agreement
+- `POST /auth/register/customer` — customer account
+- `POST /auth/register/worker` — worker account
+- `POST /auth/register/business` — business account
+- `POST /auth/login` — existing account login
+- `GET /auth/me` — current authenticated account
 
-The waitlist table uses Row Level Security. Anonymous visitors can INSERT a validated waitlist record, but cannot SELECT, update or delete waitlist records. The client does not request the inserted row back. Internal user and metrics tables are not exposed to anonymous visitors.
+The public website routes are under `/api/handly/*`. Registration uses the existing API validation and creates the user in the same PostgreSQL database used by the mobile app.
 
-A waitlist signup is **not** an authenticated account. User creation and app account matching must be implemented later through a trusted server-side flow after Supabase Auth and authorization are configured.
+## Session security
 
-## Environment variables
+The website stores the API access token in an HTTP-only, Secure-in-production, SameSite=Lax cookie. It is not written to browser localStorage or exposed to client-side JavaScript.
 
-Configure these in the HANDLY Vercel project:
+## Environment
+
+Set `HANDLY_API_URL` in the Vercel project if the API hostname changes. The current default is:
 
 ```env
-NEXT_PUBLIC_SUPABASE_URL=https://YOUR_HANDLY_PROJECT.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=YOUR_HANDLY_PUBLISHABLE_OR_ANON_KEY
+HANDLY_API_URL=https://handly-production.up.railway.app
 ```
 
-Never put a Supabase service-role key in a `NEXT_PUBLIC_*` variable or browser code.
+## Registration behavior
 
-## Verification checklist
+- Customer registration uses the API's customer endpoint.
+- Worker registration loads the active categories and current compliance text from the API, then submits the required worker details.
+- Business registration submits the business profile details required by the API.
+- A successful registration returns the same API account and access token model used by the mobile app.
+- Worker accounts may remain pending verification, according to the existing API workflow.
 
-- Confirm the correct Supabase project is named HANDLY and is active.
-- Configure the two public environment variables in the HANDLY Vercel project.
-- Apply migrations in the order above.
-- Submit one test waitlist record through the deployed form.
-- Confirm the record appears in the Supabase dashboard.
-- Confirm anonymous SELECT on `waitlist`, `users`, `metrics` and `waitlist_to_users` is denied.
-- Remove the test record through the trusted Supabase dashboard after verification.
+## Not yet complete
 
-## Not yet implemented
+- Website login screen and authenticated account page.
+- Email/phone OTP verification UI on the website.
+- End-to-end tests against the production API using a controlled test account.
+- A verified production build and Vercel deployment.
 
-- Secure admin login and admin dashboard data access.
-- Authenticated user registration and cross-platform app account linking.
-- Safe metrics reporting endpoint.
-- Contact form email delivery provider.
-
-The old browser-side admin password has been removed. Do not restore it or publish credentials in this repository.
+Do not apply the legacy Supabase migrations in `supabase/migrations/` to the Railway PostgreSQL database. Do not expose Railway's `DATABASE_URL`, Postgres password, JWT secret, Paystack secret or other server credentials in browser variables.
