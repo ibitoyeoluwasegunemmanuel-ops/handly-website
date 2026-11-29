@@ -1,66 +1,61 @@
 import { Metadata } from 'next';
 import WaitlistForm from '@/components/WaitlistForm';
-import { Sparkles, Handshake, Globe } from 'lucide-react';
+import { UserPlus, ShieldCheck, Smartphone } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Join the Waitlist – HANDLY',
-  description: 'Be among the first to connect with customers, workers, and businesses across Africa.',
+  title: 'Create Your HANDLY Account',
+  description: 'Create your HANDLY customer, worker, or business account using the same account system as the mobile app.',
 };
 
-const perks = [
+const benefits = [
   {
-    icon: <Sparkles size={20} className="text-handly-600" />,
-    title: 'Exclusive early access',
-    desc: 'Early members get priority support and exclusive launch perks.',
+    icon: <UserPlus size={20} className="text-handly-600" />,
+    title: 'One HANDLY account',
+    desc: 'Your website registration creates an account in the same system used by the HANDLY mobile app.',
   },
   {
-    icon: <Handshake size={20} className="text-handly-600" />,
-    title: 'Personalized onboarding',
-    desc: 'Dedicated help from our team as we launch and scale together.',
+    icon: <ShieldCheck size={20} className="text-handly-600" />,
+    title: 'Role-based onboarding',
+    desc: 'Choose customer, worker, or business and complete the details required for that account type.',
   },
   {
-    icon: <Globe size={20} className="text-handly-600" />,
-    title: 'Pan-African network',
-    desc: 'Connect with customers and workers across Nigeria and beyond.',
+    icon: <Smartphone size={20} className="text-handly-600" />,
+    title: 'Continue in the app',
+    desc: 'Use the same email and password to sign in to HANDLY on your phone.',
   },
 ];
 
 export default function WaitlistPage() {
   return (
     <div className="bg-white">
-      <section className="pt-40 pb-28 lg:pt-48">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-start">
-            {/* Left */}
-            <div>
-              <p className="text-sm font-semibold text-handly-600 uppercase tracking-widest mb-6">Waitlist</p>
-              <h1 className="text-5xl sm:text-6xl font-bold text-gray-900 tracking-tight leading-[1.05] mb-8">
-                Be first in line.
-              </h1>
-              <p className="text-lg text-gray-500 leading-relaxed max-w-md mb-14">
-                Join the waitlist and be among the first to hire, earn, and grow on Africa's most trusted marketplace.
-              </p>
-
-              <div className="space-y-8">
-                {perks.map((p) => (
-                  <div key={p.title} className="flex gap-5">
-                    <div className="w-11 h-11 rounded-2xl bg-handly-50 flex items-center justify-center shrink-0">
-                      {p.icon}
-                    </div>
-                    <div>
-                      <h3 className="text-[15px] font-bold text-gray-900">{p.title}</h3>
-                      <p className="text-sm text-gray-500 mt-0.5">{p.desc}</p>
-                    </div>
+      <section className="pt-36 pb-24 lg:pt-44">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 items-start gap-16 px-6 lg:grid-cols-2 lg:px-8">
+          <div>
+            <p className="mb-6 text-sm font-semibold uppercase tracking-widest text-handly-600">Join HANDLY</p>
+            <h1 className="mb-8 text-5xl font-bold leading-[1.05] tracking-tight text-gray-900 sm:text-6xl">
+              Create your account.
+              <br />
+              <span className="text-handly-600">Get started.</span>
+            </h1>
+            <p className="mb-12 max-w-md text-lg leading-relaxed text-gray-500">
+              Create a HANDLY account as a customer, worker, or business. Your details are saved in HANDLY's existing account system.
+            </p>
+            <div className="space-y-8">
+              {benefits.map((item) => (
+                <div key={item.title} className="flex gap-5">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-handly-50">{item.icon}</div>
+                  <div>
+                    <h3 className="text-[15px] font-bold text-gray-900">{item.title}</h3>
+                    <p className="mt-0.5 text-sm text-gray-500">{item.desc}</p>
                   </div>
-                ))}
-              </div>
+                </div>
+              ))}
             </div>
-
-            {/* Right: form */}
-            <div className="rounded-[2rem] border border-gray-900/10 p-8 sm:p-10">
-              <h2 className="text-xl font-bold text-gray-900 mb-8">Get early access</h2>
-              <WaitlistForm />
-            </div>
+          </div>
+          <div className="rounded-[2rem] border border-gray-900/10 p-8 sm:p-10">
+            <h2 className="mb-2 text-xl font-bold text-gray-900">Create a HANDLY account</h2>
+            <p className="mb-8 text-sm text-gray-500">All required fields are marked with an asterisk.</p>
+            <WaitlistForm />
           </div>
         </div>
       </section>
