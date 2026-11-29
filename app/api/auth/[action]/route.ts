@@ -86,6 +86,25 @@ export async function GET(
 ) {
   const { action } = await context.params;
 
+  if (action === 'categories') {
+    try {
+      const upstream = await fetch(getHandlyApiBaseUrl() + '/categories', {
+        headers: { accept: 'application/json' },
+        cache: 'no-store',
+        signal: AbortSignal.timeout(15000),
+      });
+      const data = await parseUpstream(upstream);
+      return NextResponse.json(data, { status: upstream.status });
+    } catch (error) {
+      const message = error instanceof Error ? error.message : '';
+      const status = message.includes('HANDLY_API_URL') ? 503 : 502;
+      return errorResponse(
+        status === 503 ? 'Website authentication is not configured yet.' : 'Could not load HANDLY service categories.',
+        status,
+      );
+    }
+  }
+
   if (action === 'compliance') {
     try {
       const upstream = await fetch(getHandlyApiBaseUrl() + '/api/auth/compliance', {
