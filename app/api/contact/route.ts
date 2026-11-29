@@ -31,7 +31,7 @@ export async function POST(request: NextRequest) {
     // Do not claim delivery until a real email or ticket provider is configured.
     console.error('Contact form delivery is not configured; submission was not accepted.');
     return NextResponse.json(
-      { error: 'Our contact inbox is not connected yet. Please email hello@handly.africa directly.' },
+      { error: 'Our contact inbox is not connected yet. Please email handlysupport@gmail.com or contact us on WhatsApp: https://wa.me/2349076530908.' },
       { status: 503 }
     );
   } catch {
