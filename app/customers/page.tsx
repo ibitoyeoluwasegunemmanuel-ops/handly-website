@@ -75,7 +75,7 @@ export default function CustomersPage() {
               },
               {
                 icon: <ShieldCheck size={22} className="text-handly-600" />,
-                title: 'Verified professionals',
+                title: 'Review provider profiles',
                 desc: 'Review available profile information and ratings before choosing a service provider.',
               },
               {
@@ -109,7 +109,7 @@ export default function CustomersPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12">
             {[
               { num: '01', title: 'Post your job', desc: 'Describe the work, your timeline, and budget.' },
-              { num: '02', title: 'Get proposals', desc: 'Verified workers respond with offers and availability.' },
+              { num: '02', title: 'Get proposals', desc: 'Service providers can respond with offers and availability.' },
               { num: '03', title: 'Choose & hire', desc: 'Compare ratings and prices, then pick your match.' },
               { num: '04', title: 'Agree & review', desc: 'Agree on payment arrangements with your provider and share feedback after the work.' },
             ].map((step) => (
