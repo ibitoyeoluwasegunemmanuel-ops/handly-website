@@ -6,6 +6,8 @@ import { useRouter } from 'next/navigation';
 
 type AccountType = 'customer' | 'worker' | 'business';
 type Compliance = { version?: string; title?: string; text?: string };
+type ServiceCategory = { id: string; name: string; isOther?: boolean; signupFields?: unknown[] };
+type CategoryGroup = { id: string; name: string; subcategories: ServiceCategory[] };
 
 const fieldClass = 'mt-2 w-full rounded-xl border border-[#d8e5dc] bg-white px-4 py-3 text-sm outline-none focus:border-[#0e6b55]';
 const labelClass = 'block text-sm font-semibold text-[#173c32]';
@@ -14,8 +16,11 @@ export default function RegisterForm() {
   const router = useRouter();
   const [accountType, setAccountType] = useState<AccountType>('customer');
   const [compliance, setCompliance] = useState<Compliance | null>(null);
+  const [categoryGroups, setCategoryGroups] = useState<CategoryGroup[]>([]);
+  const [categoryError, setCategoryError] = useState('');
   const [complianceError, setComplianceError] = useState('');
   const [accepted, setAccepted] = useState(false);
+  const [selectedCategoryId, setSelectedCategoryId] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
 
@@ -30,6 +35,15 @@ export default function RegisterForm() {
       })
       .catch(err => {
         if (active) setComplianceError(err instanceof Error ? err.message : 'Could not load the worker agreement.');
+      });
+    fetch('/api/auth/categories', { cache: 'no-store' })
+      .then(async response => {
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.message || 'Could not load service categories.');
+        if (active) setCategoryGroups(Array.isArray(data.groups) ? data.groups : []);
+      })
+      .catch(err => {
+        if (active) setCategoryError(err instanceof Error ? err.message : 'Could not load service categories.');
       });
     return () => { active = false; };
   }, [accountType]);
@@ -51,7 +65,7 @@ export default function RegisterForm() {
     let action = 'register-customer';
     if (accountType === 'worker') {
       action = 'register-worker';
-      payload.category = String(form.get('category') || '');
+      payload.categoryId = selectedCategoryId;
       payload.skills = String(form.get('skills') || '');
       payload.yearsExperience = Number(form.get('yearsExperience') || 0);
       payload.skillLevel = String(form.get('skillLevel') || 'BEGINNER');
@@ -105,7 +119,8 @@ export default function RegisterForm() {
       {accountType === 'worker' && (
         <div className="space-y-5 rounded-2xl border border-[#e0eae3] bg-[#f7fbf8] p-5">
           <p className="font-bold text-[#0a3028]">Professional details</p>
-          <label className={labelClass}>Service category<input name="category" required placeholder="e.g. Plumbing, Cleaning, Electrical" className={fieldClass} /></label>
+          <label className={labelClass}>Service category<select required value={selectedCategoryId} onChange={e => setSelectedCategoryId(e.target.value)} className={fieldClass}><option value="">Choose your service</option>{categoryGroups.map(group => <optgroup key={group.id} label={group.name}>{group.subcategories.map(category => <option key={category.id} value={category.id}>{category.name}</option>)}</optgroup>)}</select></label>
+          {categoryError && <p role="alert" className="text-sm text-red-700">{categoryError}</p>}
           <label className={labelClass}>Skills<textarea name="skills" rows={3} placeholder="Describe your skills" className={fieldClass} /></label>
           <div className="grid gap-5 sm:grid-cols-2">
             <label className={labelClass}>Years of experience<input name="yearsExperience" type="number" min={0} step={1} required className={fieldClass} /></label>
@@ -135,7 +150,7 @@ export default function RegisterForm() {
       )}
 
       {error && <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-700">{error}</p>}
-      <button disabled={busy || (accountType === 'worker' && (!accepted || !compliance?.version || !!complianceError))} className="button-green w-full justify-center disabled:cursor-not-allowed disabled:opacity-60">{busy ? 'Creating account…' : 'Create HANDLY account'}</button>
+      <button disabled={busy || (accountType === 'worker' && (!accepted || !compliance?.version || !!complianceError || !selectedCategoryId || !!categoryError))} className="button-green w-full justify-center disabled:cursor-not-allowed disabled:opacity-60">{busy ? 'Creating account…' : 'Create HANDLY account'}</button>
       <p className="text-center text-sm text-[#6d7d75]">Already have a HANDLY account? <Link href="/account/login" className="font-semibold text-[#0e6b55]">Sign in</Link></p>
       <p className="text-xs leading-5 text-[#84948b]">Use the same email and password as your HANDLY mobile app account. Partner registration is not offered here because its backend feature flag has not yet been confirmed.</p>
     </form>
