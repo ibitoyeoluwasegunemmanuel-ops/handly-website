@@ -18,7 +18,7 @@ export async function POST(request: NextRequest) {
     const response = NextResponse.json(result, { status: upstream.status });
 
     if (upstream.ok && typeof result?.accessToken === 'string') {
-      response.cookies.set(HANDLY_SESSION_COOKIE, result.accessToken, {
+      response.cookies.set(HANDLY_SESSION_COOKIE, accessToken, {
         httpOnly: true,
         secure: process.env.NODE_ENV === 'production',
         sameSite: 'lax',
