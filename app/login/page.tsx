@@ -56,6 +56,7 @@ export default function LoginPage() {
             {loading ? <><Loader size={18} className="animate-spin" /> Signing in…</> : <>Sign in <ArrowRight size={18} /></>}
           </button>
         </form>
+        <p className="mt-4 text-center text-sm"><Link href="/forgot-password" className="font-semibold text-handly-700 hover:underline">Forgot your password?</Link></p>
         <p className="mt-6 text-center text-sm text-gray-500">New to HANDLY? <Link href="/waitlist" className="font-semibold text-handly-700 hover:underline">Create an account</Link></p>
       </div>
     </main>
