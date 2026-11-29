@@ -2,15 +2,15 @@
 
 The HANDLY public website is built with Next.js, TypeScript and Tailwind CSS.
 
-## Stack
+## Architecture
 
 - **Website hosting:** Vercel
-- **Database and authentication platform:** Supabase
-- **Application:** Next.js App Router and TypeScript
-- **Styling:** Tailwind CSS
-- **Icons:** Lucide React
+- **Main API:** NestJS on Railway
+- **Main database:** PostgreSQL on Railway
+- **Mobile app:** Flutter
+- **Account source of truth:** The existing HANDLY API and its PostgreSQL `users` table
 
-Railway is not part of the current website architecture. Add it only if a separately deployed service or background worker becomes necessary.
+The website's registration routes proxy to the existing API at `https://handly-production.up.railway.app`. New website registrations therefore use the same user database and account system as the mobile app. Do not create a separate Supabase user database.
 
 ## Main pages
 
@@ -18,13 +18,13 @@ Railway is not part of the current website architecture. Add it only if a separa
 - `/customers` — Customer information
 - `/workers` — Worker information
 - `/businesses` — Business information
-- `/waitlist` — Waitlist registration
+- `/waitlist` — Legacy URL, now presents direct account registration
 - `/investors` — Investor information
 - `/company` — Company overview
 - `/roadmap` — Product roadmap
 - `/traction` — Metrics overview
 - `/contact` — Direct email and WhatsApp support
-- `/admin` — Temporarily unavailable until secure server-side authentication is implemented
+- `/admin` — Temporarily unavailable until secure server-side admin authentication is connected
 
 ## Local development
 
@@ -36,44 +36,43 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Configure the following public Supabase settings in `.env.local` and in the HANDLY Vercel project:
+Configure the API origin in `.env.local` and in the HANDLY Vercel project:
 
 ```env
-NEXT_PUBLIC_SUPABASE_URL=https://YOUR_HANDLY_PROJECT.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=YOUR_PUBLISHABLE_OR_ANON_KEY
+HANDLY_API_URL=https://handly-production.up.railway.app
 ```
 
-Never put a Supabase service-role key in a `NEXT_PUBLIC_*` variable or browser code.
+## Account registration
 
-## Supabase database setup
+The website proxies registration requests to the existing NestJS API:
 
-Run the migrations in `supabase/migrations/` in filename order:
+- `POST /auth/register/customer`
+- `POST /auth/register/worker`
+- `POST /auth/register/business`
 
-1. `000_create_waitlist_table.sql`
-2. `001_create_users_table.sql`
-3. `002_create_metrics_table.sql`
-4. `003_create_waitlist_users_mapping.sql`
-5. `004_secure_internal_tables.sql`
+Worker categories and the compliance agreement are loaded from the API. The access token is stored in an HTTP-only cookie by the website's server route.
 
-The public waitlist table allows anonymous INSERT only. It does not allow public reads of names, email addresses or phone numbers. Internal user, metrics and mapping tables are protected by Row Level Security and are not exposed to anonymous visitors.
+See [AUTHENTICATION_SETUP.md](./AUTHENTICATION_SETUP.md) for the integration details.
 
-A waitlist submission is not an authenticated user account. Account registration, admin access and app account linking require a separate trusted server-side implementation.
+## Legacy Supabase code
 
-## Current setup limitations
+The repository still contains old Supabase waitlist and metrics code from an earlier website implementation. It is not the source of truth for HANDLY accounts and its migrations must not be applied to the Railway production database. Remove or replace the remaining legacy Supabase metrics integration as part of the next cleanup pass.
 
-- The repository contains the database migrations, but they have not yet been applied to a confirmed active HANDLY Supabase project.
-- The connected Supabase workspace currently exposes WorldScope News and JARVIS projects only; neither is HANDLY.
-- Contact support is available through `handlysupport@gmail.com` and WhatsApp `+234 907 653 0908`.
-- The old contact form email-delivery endpoint is intentionally disabled until an email/ticket provider is configured.
-- The admin dashboard remains locked. The former client-side password has been removed.
-- Metrics display only verified data; unavailable figures should remain blank rather than be estimated.
+## Current limitations
+
+- Website login and account profile pages are not complete yet.
+- Website email/phone OTP verification UI is not complete yet.
+- Contact support is available at `handlysupport@gmail.com` and WhatsApp `+234 907 653 0908`.
+- The old contact-form delivery endpoint remains disabled until an email/ticket provider is configured.
+- The admin dashboard remains locked until secure server-side admin authentication is connected.
+- Metrics display only verified data; unavailable figures should not be estimated.
 
 ## Verification before launch
 
-1. Identify or create the correct HANDLY Supabase project.
-2. Apply and verify all five migrations.
-3. Add the Supabase URL and publishable/anon key to the HANDLY Vercel project.
-4. Submit a test waitlist entry and confirm it appears in Supabase.
-5. Confirm anonymous SELECT requests are denied for waitlist and internal tables.
+1. Confirm the website's Vercel environment has `HANDLY_API_URL` set correctly.
+2. Verify the API's CORS and health status (website API proxy avoids browser CORS for registration).
+3. Create a controlled test customer account and confirm it appears in the same app backend.
+4. Test worker and business registration with valid data.
+5. Verify the resulting account can sign in to the HANDLY mobile app.
 6. Run `npm run type-check` and `npm run build`.
-7. Verify the production deployment before announcing the changes as live.
+7. Confirm the Vercel deployment is READY before announcing changes as live.
