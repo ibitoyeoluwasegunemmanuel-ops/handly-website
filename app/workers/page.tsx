@@ -24,15 +24,13 @@ export default function WorkersPage() {
               Create a profile, present your skills, respond to relevant job requests, and build your reputation.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <a
-                href="https://apps.apple.com/us/app/handly-app/id6778122913"
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href="/waitlist"
                 className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-handly-600 text-white rounded-full font-semibold hover:bg-handly-700 transition-all duration-300 hover:scale-[1.03] active:scale-[0.98]"
               >
-                Download the App
+                Create Worker Account
                 <ArrowRight size={18} />
-              </a>
+              </Link>
               <Link
                 href="/how-it-works"
                 className="inline-flex items-center justify-center px-7 py-3.5 rounded-full font-semibold text-gray-900 border border-gray-200 hover:border-gray-900 transition-colors"
@@ -138,15 +136,13 @@ export default function WorkersPage() {
               <p className="text-lg text-handly-100/80 mb-10">
                 Create your HANDLY worker profile and explore opportunities.
               </p>
-              <a
-                href="https://apps.apple.com/us/app/handly-app/id6778122913"
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href="/waitlist"
                 className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-white text-gray-900 rounded-full font-semibold hover:bg-handly-50 transition-all duration-300 hover:scale-[1.03] shadow-lg shadow-black/10"
               >
-                Download the App
+                Create Worker Account
                 <ArrowRight size={18} />
-              </a>
+              </Link>
               <p className="text-sm text-handly-100/60 mt-6">Check the app store for current availability.</p>
             </div>
           </div>
