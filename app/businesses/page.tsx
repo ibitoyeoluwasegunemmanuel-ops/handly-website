@@ -4,7 +4,7 @@ import { ArrowRight, Store, LayoutDashboard, TrendingUp } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'For Businesses – Grow with HANDLY',
-  description: 'Reach thousands of customers. Grow your business on Africa\'s fastest-growing services marketplace.',
+  description: 'Create a business profile and present your services to customers using HANDLY.',
 };
 
 export default function BusinessesPage() {
