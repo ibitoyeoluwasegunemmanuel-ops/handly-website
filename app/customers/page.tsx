@@ -4,7 +4,7 @@ import { ArrowRight, ShieldCheck, Zap, BadgeCheck } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'For Customers – Hire Trusted Workers | HANDLY',
-  description: 'Post jobs and hire verified workers across Nigeria. Fair prices, verified professionals, guaranteed quality.',
+  description: 'Find service providers and manage job requests across Nigeria with HANDLY.',
 };
 
 export default function CustomersPage() {
@@ -21,7 +21,7 @@ export default function CustomersPage() {
               <span className="text-handly-600">Hire with confidence.</span>
             </h1>
             <p className="text-lg sm:text-xl text-gray-500 leading-relaxed max-w-2xl mb-10">
-              Describe what you need, compare offers from verified professionals, and choose the best — all from your phone.
+              Describe what you need, review available responses, and choose a service provider that fits your needs.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Link
@@ -49,8 +49,8 @@ export default function CustomersPage() {
                 <p className="text-sm text-gray-500 mt-1">Offers to compare</p>
               </div>
               <div>
-                <p className="text-3xl font-bold text-gray-900 tracking-tight">100%</p>
-                <p className="text-sm text-gray-500 mt-1">Verified workers</p>
+                <p className="text-3xl font-bold text-gray-900 tracking-tight">Worker profiles</p>
+                <p className="text-sm text-gray-500 mt-1">Review profiles</p>
               </div>
             </div>
           </div>
@@ -70,13 +70,13 @@ export default function CustomersPage() {
             {[
               {
                 icon: <Zap size={22} className="text-handly-600" />,
-                title: 'Offers within hours',
-                desc: 'Post your job in minutes and receive proposals from available professionals near you — fast.',
+                title: 'Compare responses',
+                desc: 'Share your request and review responses from interested service providers.',
               },
               {
                 icon: <ShieldCheck size={22} className="text-handly-600" />,
                 title: 'Verified professionals',
-                desc: 'Every worker is identity-verified with real ratings from real customers. Hire with peace of mind.',
+                desc: 'Review available profile information and ratings before choosing a service provider.',
               },
               {
                 icon: <BadgeCheck size={22} className="text-handly-600" />,
@@ -111,7 +111,7 @@ export default function CustomersPage() {
               { num: '01', title: 'Post your job', desc: 'Describe the work, your timeline, and budget.' },
               { num: '02', title: 'Get proposals', desc: 'Verified workers respond with offers and availability.' },
               { num: '03', title: 'Choose & hire', desc: 'Compare ratings and prices, then pick your match.' },
-              { num: '04', title: 'Pay & rate', desc: 'Release payment when satisfied and leave a rating.' },
+              { num: '04', title: 'Agree & review', desc: 'Agree on payment arrangements with your provider and share feedback after the work.' },
             ].map((step) => (
               <div key={step.num}>
                 <p className="text-sm font-bold text-handly-600 mb-5">{step.num}</p>
