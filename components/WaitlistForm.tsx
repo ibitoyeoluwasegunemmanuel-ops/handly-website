@@ -373,7 +373,7 @@ export default function WaitlistForm({ defaultType, onSuccess }: WaitlistFormPro
         {loading ? <><Loader size={19} className="animate-spin" /> Creating account…</> : <>Create HANDLY account <ArrowRight size={19} /></>}
       </button>
       <p className="text-center text-xs text-gray-500">
-        Already have an account? Sign in to HANDLY using the same email and password in the mobile app.
+        Already have an account? <a href="/login" className="font-semibold text-handly-700 hover:underline">Sign in here</a> or use the HANDLY mobile app.
       </p>
     </form>
   );
