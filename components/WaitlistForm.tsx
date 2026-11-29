@@ -236,6 +236,9 @@ export default function WaitlistForm({ defaultType, onSuccess }: WaitlistFormPro
             ? 'Your worker profile will remain pending until the required verification and review steps are completed.'
             : 'Keep your login details safe. You can now continue with HANDLY.'}
         </p>
+        <a href="/account" className="mt-5 inline-flex items-center justify-center gap-2 rounded-lg bg-handly-600 px-5 py-3 text-sm font-semibold text-white hover:bg-handly-700">
+          Continue to my account <ArrowRight size={17} />
+        </a>
       </div>
     );
   }
