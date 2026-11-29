@@ -38,8 +38,8 @@ export default function InvestorsPage() {
           <p className="text-sm font-semibold text-handly-600 uppercase tracking-widest mb-8">Current status</p>
           <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
             {[
-              'Mobile app availability: confirm current store status',
-              'Android launch in progress',
+              'Designed for customers and service professionals',
+              'Nigeria-first marketplace approach',
               'Product development and marketplace operations',
               'Expanding across Nigeria',
               'Seeking strategic investors & partners',
@@ -65,14 +65,13 @@ export default function InvestorsPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-16">
             {[
-              { value: '$100B', label: 'Total addressable market', desc: 'Africa\'s services economy, growing 15%+ annually as urbanization accelerates.' },
-              { value: '$5B', label: 'Serviceable market', desc: 'Platform-enabled services across our target geographies and verticals.' },
-              { value: '$50M', label: 'Revenue at 1% share', desc: 'Our conservative five-year target at just 1% market penetration.' },
+              { label: 'Fragmented discovery', desc: 'Customers often rely on informal referrals and scattered channels to find dependable local service providers.' },
+              { label: 'Trust and visibility', desc: 'Workers need better ways to present their skills, build credibility, and reach customers.' },
+              { label: 'Digital coordination', desc: 'A structured marketplace can make service discovery, booking, communication, and follow-up easier to manage.' },
             ].map((m) => (
               <div key={m.label}>
-                <p className="text-5xl font-bold text-handly-600 tracking-tight mb-4">{m.value}</p>
+                <p className="text-lg font-bold text-gray-900 mb-4">{m.label}</p>
                 <div className="h-px bg-gray-900/10 mb-6" />
-                <h3 className="text-lg font-bold text-gray-900 mb-2.5">{m.label}</h3>
                 <p className="text-[15px] text-gray-500 leading-relaxed">{m.desc}</p>
               </div>
             ))}
