@@ -21,7 +21,7 @@ export default function BusinessesPage() {
               <span className="text-handly-600">Less hustle.</span>
             </h1>
             <p className="text-lg sm:text-xl text-gray-500 leading-relaxed max-w-2xl mb-10">
-              List your business where thousands of customers are already looking. Simple tools, no hidden fees, real growth.
+              Present your business, services, and contact information through HANDLY.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Link
@@ -41,16 +41,16 @@ export default function BusinessesPage() {
 
             <div className="flex gap-14 mt-16 pt-10 border-t border-gray-900/5">
               <div>
-                <p className="text-3xl font-bold text-gray-900 tracking-tight">12</p>
-                <p className="text-sm text-gray-500 mt-1">Service categories</p>
+                <p className="text-3xl font-bold text-gray-900 tracking-tight">Your</p>
+                <p className="text-sm text-gray-500 mt-1">Services</p>
               </div>
               <div>
-                <p className="text-3xl font-bold text-gray-900 tracking-tight">10+</p>
-                <p className="text-sm text-gray-500 mt-1">States across Nigeria</p>
+                <p className="text-3xl font-bold text-gray-900 tracking-tight">Local</p>
+                <p className="text-sm text-gray-500 mt-1">Discovery</p>
               </div>
               <div>
-                <p className="text-3xl font-bold text-gray-900 tracking-tight">100%</p>
-                <p className="text-sm text-gray-500 mt-1">Verified workers</p>
+                <p className="text-3xl font-bold text-gray-900 tracking-tight">Profile</p>
+                <p className="text-sm text-gray-500 mt-1">Information</p>
               </div>
             </div>
           </div>
