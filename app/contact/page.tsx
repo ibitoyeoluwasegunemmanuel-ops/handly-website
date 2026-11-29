@@ -1,33 +1,28 @@
 import { Metadata } from 'next';
 import ContactForm from '@/components/ContactForm';
-import { Mail, MessageCircle, Briefcase } from 'lucide-react';
+import { Mail, MessageCircle } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Contact – HANDLY',
   description: 'Get in touch with the HANDLY team. We respond within one business day.',
 };
 
+const whatsappUrl = 'https://wa.me/2349076530908';
+
 const channels = [
   {
     icon: <Mail size={20} className="text-handly-600" />,
-    title: 'General',
-    desc: 'Questions, feedback, anything else.',
-    value: 'hello@handly.africa',
-    href: 'mailto:hello@handly.africa',
-  },
-  {
-    icon: <Briefcase size={20} className="text-handly-600" />,
-    title: 'Partnerships & Investors',
-    desc: 'Enterprise, press, and investment.',
-    value: 'partners@handly.africa',
-    href: 'mailto:partners@handly.africa',
+    title: 'Email Support',
+    desc: 'Send us your questions, feedback, or partnership enquiries.',
+    value: 'handlysupport@gmail.com',
+    href: 'mailto:handlysupport@gmail.com',
   },
   {
     icon: <MessageCircle size={20} className="text-handly-600" />,
-    title: 'Support',
-    desc: 'Help with the app or an active job.',
-    value: 'support@handly.africa',
-    href: 'mailto:support@handly.africa',
+    title: 'WhatsApp Support',
+    desc: 'Chat directly with the HANDLY support team.',
+    value: '+234 907 653 0908',
+    href: whatsappUrl,
   },
 ];
 
@@ -44,7 +39,7 @@ export default function ContactPage() {
                 Let's talk.
               </h1>
               <p className="text-lg text-gray-500 leading-relaxed max-w-md mb-14">
-                Whether you have a question, a partnership idea, or need help — we respond within one business day.
+                Questions or need help? Contact the HANDLY team by email or WhatsApp.
               </p>
 
               <div className="space-y-8">
@@ -64,26 +59,16 @@ export default function ContactPage() {
                 ))}
               </div>
 
-              {/* Social channels */}
               <div className="mt-14 pt-10 border-t border-gray-900/5">
-                <p className="text-sm font-semibold text-gray-900 mb-4">Prefer chat? Find us on</p>
-                <div className="flex flex-wrap gap-3">
-                  {[
-                    { label: 'WhatsApp', href: process.env.NEXT_PUBLIC_WHATSAPP_LINK || '#' },
-                    { label: 'Telegram', href: process.env.NEXT_PUBLIC_TELEGRAM_LINK || '#' },
-                    { label: 'X / Twitter', href: process.env.NEXT_PUBLIC_TWITTER_LINK || '#' },
-                  ].map((s) => (
-                    <a
-                      key={s.label}
-                      href={s.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-5 py-2.5 rounded-full border border-gray-200 text-sm font-semibold text-gray-700 hover:border-handly-600 hover:text-handly-700 transition-colors"
-                    >
-                      {s.label}
-                    </a>
-                  ))}
-                </div>
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-handly-600 px-7 py-4 text-sm font-semibold text-white transition-colors hover:bg-handly-700"
+                >
+                  <MessageCircle size={18} />
+                  Contact HANDLY on WhatsApp
+                </a>
               </div>
             </div>
 
