@@ -1,126 +1,224 @@
 'use client';
 
-import { useState, useRef } from 'react';
-import { addToWaitlist } from '@/lib/supabase';
-import { trackEvent, EventCategory, EventName, trackFormStart, trackUserTypeSelect, trackWaitlistSignup } from '@/lib/analytics';
+import { useEffect, useMemo, useState } from 'react';
 import { ArrowRight, Loader } from 'lucide-react';
+
+type AccountRole = 'customer' | 'worker' | 'business';
+type SignupField = {
+  key: string;
+  label: string;
+  type: 'text' | 'number' | 'select';
+  required: boolean;
+  options?: string[];
+  maxLength?: number;
+  hint?: string;
+};
+type ServiceCategory = {
+  id: string;
+  slug: string;
+  name: string;
+  isOther: boolean;
+  groupName: string;
+  signupFields: SignupField[];
+};
+type ComplianceDocument = { version: string; title: string; text: string };
 
 const NIGERIAN_STATES = [
   'Abia', 'Adamawa', 'Akwa Ibom', 'Anambra', 'Bauchi', 'Bayelsa', 'Benue',
   'Borno', 'Cross River', 'Delta', 'Ebonyi', 'Edo', 'Ekiti', 'Enugu',
   'Gombe', 'Imo', 'Jigawa', 'Kaduna', 'Kano', 'Katsina', 'Kebbi',
   'Kogi', 'Kwara', 'Lagos', 'Nasarawa', 'Niger', 'Ogun', 'Ondo',
-  'Osun', 'Oyo', 'Plateau', 'Rivers', 'Sokoto', 'Taraba', 'Yobe', 'Zamfara', 'FCT'
+  'Osun', 'Oyo', 'Plateau', 'Rivers', 'Sokoto', 'Taraba', 'Yobe', 'Zamfara', 'FCT',
 ];
 
 interface WaitlistFormProps {
-  defaultType?: 'customer' | 'worker' | 'business';
+  defaultType?: AccountRole;
   onSuccess?: () => void;
 }
 
 export default function WaitlistForm({ defaultType, onSuccess }: WaitlistFormProps) {
+  const [role, setRole] = useState<AccountRole>(defaultType || 'customer');
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [phone, setPhone] = useState('');
+  const [password, setPassword] = useState('');
+  const [state, setState] = useState('');
+  const [lga, setLga] = useState('');
+  const [agencyCode, setAgencyCode] = useState('');
+  const [businessName, setBusinessName] = useState('');
+  const [hasCac, setHasCac] = useState('');
+  const [cacNumber, setCacNumber] = useState('');
+  const [categoryId, setCategoryId] = useState('');
+  const [yearsExperience, setYearsExperience] = useState('');
+  const [skillLevel, setSkillLevel] = useState('');
+  const [otherService, setOtherService] = useState('');
+  const [complianceAccepted, setComplianceAccepted] = useState(false);
+  const [categoryDetails, setCategoryDetails] = useState<Record<string, string>>({});
+  const [categories, setCategories] = useState<ServiceCategory[]>([]);
+  const [compliance, setCompliance] = useState<ComplianceDocument | null>(null);
+  const [loadingMeta, setLoadingMeta] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState(false);
-  const formStartedRef = useRef(false);
-  const [formData, setFormData] = useState({
-    email: '',
-    phone: '',
-    type: defaultType || 'customer',
-    state: '',
-    city: '',
-    referralCode: '',
-  });
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
-    const { name, value } = e.target;
+  useEffect(() => {
+    if (role !== 'worker') return;
+    const controller = new AbortController();
+    setLoadingMeta(true);
+    Promise.all([
+      fetch('/api/handly/categories', { signal: controller.signal }).then(async (r) => {
+        if (!r.ok) throw new Error('Could not load service categories.');
+        return r.json();
+      }),
+      fetch('/api/handly/compliance', { signal: controller.signal }).then(async (r) => {
+        if (!r.ok) throw new Error('Could not load the worker agreement.');
+        return r.json();
+      }),
+    ])
+      .then(([taxonomy, agreement]) => {
+        const flat: ServiceCategory[] = [];
+        for (const group of taxonomy.groups || []) {
+          for (const sub of group.subcategories || []) {
+            flat.push({
+              id: sub.id,
+              slug: sub.slug,
+              name: sub.name,
+              isOther: Boolean(sub.isOther),
+              groupName: group.name,
+              signupFields: Array.isArray(sub.signupFields) ? sub.signupFields : [],
+            });
+          }
+        }
+        setCategories(flat);
+        setCompliance(agreement);
+      })
+      .catch((err) => {
+        if (err instanceof Error && err.name !== 'AbortError') setError(err.message);
+      })
+      .finally(() => setLoadingMeta(false));
+    return () => controller.abort();
+  }, [role]);
 
-    // Track form start on first interaction
-    if (!formStartedRef.current) {
-      formStartedRef.current = true;
-      trackFormStart('waitlist_form');
-    }
+  const selectedCategory = useMemo(
+    () => categories.find((item) => item.id === categoryId) || null,
+    [categories, categoryId],
+  );
 
-    // Track user type selection
-    if (name === 'type') {
-      trackUserTypeSelect(value as 'customer' | 'worker' | 'business');
-    }
-
-    setFormData((prev) => ({ ...prev, [name]: value }));
+  const updateCategory = (value: string) => {
+    setCategoryId(value);
+    setCategoryDetails({});
+    setOtherService('');
   };
 
-  const validateForm = () => {
-    if (!formData.email || !formData.phone || !formData.state || !formData.city) {
-      setError('Please fill in all required fields');
-      return false;
-    }
-
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(formData.email)) {
-      setError('Please enter a valid email address');
-      return false;
-    }
-
-    // Basic phone validation - just check if it contains digits
-    if (formData.phone.replace(/\D/g, '').length < 10) {
-      setError('Please enter a valid phone number');
-      return false;
-    }
-
-    return true;
-  };
-
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
     setError('');
 
-    if (!validateForm()) return;
+    if (!name.trim() || !email.trim() || !phone.trim() || !password || !state || !lga.trim()) {
+      setError('Please complete all required fields.');
+      return;
+    }
+    if (password.length < 8) {
+      setError('Your password must contain at least 8 characters.');
+      return;
+    }
+    if (role === 'worker') {
+      if (!categoryId || !selectedCategory) {
+        setError('Select your service category.');
+        return;
+      }
+      if (!yearsExperience || Number(yearsExperience) < 0 || !Number.isInteger(Number(yearsExperience))) {
+        setError('Enter your years of experience.');
+        return;
+      }
+      if (!['BEGINNER', 'INTERMEDIATE', 'EXPERT'].includes(skillLevel)) {
+        setError('Select your skill level.');
+        return;
+      }
+      if (!complianceAccepted) {
+        setError('You must accept the worker compliance agreement.');
+        return;
+      }
+      const missing = selectedCategory.signupFields.find(
+        (field) => field.required && !String(categoryDetails[field.key] || '').trim(),
+      );
+      if (missing) {
+        setError(`Please provide: ${missing.label}`);
+        return;
+      }
+      if (selectedCategory.isOther && !otherService.trim()) {
+        setError('Please describe the service you offer.');
+        return;
+      }
+    }
+    if (role === 'business' && !businessName.trim()) {
+      setError('Enter your business name.');
+      return;
+    }
+    if (role === 'business' && !['yes', 'no'].includes(hasCac)) {
+      setError('Please select whether your business is CAC registered.');
+      return;
+    }
+    if (role === 'business' && hasCac === 'yes' && !cacNumber.trim()) {
+      setError('Enter your CAC / RC number.');
+      return;
+    }
+
+    const payload: Record<string, unknown> = {
+      role,
+      fullName: name.trim(),
+      email: email.trim().toLowerCase(),
+      phone: phone.trim(),
+      password,
+      state,
+      lga: lga.trim(),
+      ...(agencyCode.trim() ? { agencyCode: agencyCode.trim() } : {}),
+    };
+
+    if (role === 'worker' && selectedCategory) {
+      const categoryLabel = selectedCategory.isOther && otherService.trim()
+        ? `${selectedCategory.groupName} · ${selectedCategory.name}: ${otherService.trim()}`
+        : `${selectedCategory.groupName} · ${selectedCategory.name}`;
+      payload.skills = categoryLabel;
+      payload.category = categoryLabel;
+      payload.categoryId = selectedCategory.id;
+      payload.yearsExperience = Number(yearsExperience);
+      payload.skillLevel = skillLevel;
+      payload.complianceAccepted = true;
+      payload.categoryDetails = categoryDetails;
+    }
+
+    if (role === 'business') {
+      payload.businessDisplayName = businessName.trim();
+      payload.hasCac = hasCac === 'yes';
+      if (hasCac === 'yes') {
+        payload.cacNumber = cacNumber.trim();
+        payload.bankAccountKind = 'COMPANY';
+      } else {
+        payload.bankAccountKind = 'PERSONAL';
+      }
+    }
 
     setLoading(true);
     try {
-      // Add to waitlist
-      await addToWaitlist({
-        email: formData.email.trim().toLowerCase(),
-        phone: formData.phone.trim(),
-        type: formData.type as 'customer' | 'worker' | 'business',
-        state: formData.state,
-        city: formData.city,
-        referredBy: formData.referralCode || undefined,
+      const response = await fetch('/api/handly/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
       });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        const message = Array.isArray(result.message)
+          ? result.message.join(', ')
+          : result.message || 'Account creation failed. Please try again.';
+        throw new Error(message);
+      }
 
       setSuccess(true);
-
-      // Track successful waitlist signup
-      trackWaitlistSignup(formData.email, formData.type as 'customer' | 'worker' | 'business', formData.state);
-
-      setFormData({
-        email: '',
-        phone: '',
-        type: defaultType || 'customer',
-        state: '',
-        city: '',
-        referralCode: '',
-      });
-
-      if (onSuccess) {
-        onSuccess();
-      }
-
-      // Reset success message after 5 seconds
-      setTimeout(() => setSuccess(false), 5000);
+      setPassword('');
+      onSuccess?.();
     } catch (err) {
-      const message = err instanceof Error ? err.message : 'Failed to join waitlist';
-      if (message.includes('duplicate')) {
-        setError('This email or phone number may already be registered. Please contact our team if you need help.');
-      } else {
-        setError(message);
-      }
-
-      // Track form error
-      trackEvent(EventCategory.ERROR, EventName.FORM_ERROR, {
-        form: 'waitlist_form',
-        error: message,
-      });
+      setError(err instanceof Error ? err.message : 'Account creation failed. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -128,13 +226,15 @@ export default function WaitlistForm({ defaultType, onSuccess }: WaitlistFormPro
 
   if (success) {
     return (
-      <div className="p-6 bg-handly-50 border border-handly-200 rounded-lg">
-        <h3 className="text-lg font-semibold text-handly-900 mb-2">Success! 🎉</h3>
-        <p className="text-handly-700 mb-4">
-          You've been added to the HANDLY waitlist. Our team can use the contact details you provided to follow up.
+      <div className="rounded-2xl border border-handly-200 bg-handly-50 p-6">
+        <h3 className="text-lg font-semibold text-handly-900 mb-2">Your HANDLY account is ready.</h3>
+        <p className="text-handly-800">
+          Your account has been created in HANDLY's main system. You can use the same email and password to sign in to the HANDLY app.
         </p>
-        <p className="text-sm text-handly-600">
-          We have not enabled automatic email confirmations yet.
+        <p className="mt-3 text-sm text-handly-700">
+          {role === 'worker'
+            ? 'Your worker profile will remain pending until the required verification and review steps are completed.'
+            : 'Keep your login details safe. You can now continue with HANDLY.'}
         </p>
       </div>
     );
@@ -142,157 +242,138 @@ export default function WaitlistForm({ defaultType, onSuccess }: WaitlistFormPro
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      {/* Type Selection */}
       {!defaultType && (
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-2">
-            I am a:
-          </label>
-          <div className="grid grid-cols-3 gap-3">
-            {(['customer', 'worker', 'business'] as const).map((type) => (
-              <label key={type} className="relative">
-                <input
-                  type="radio"
-                  name="type"
-                  value={type}
-                  checked={formData.type === type}
-                  onChange={handleChange}
-                  className="sr-only"
-                />
-                <div
-                  className={`p-3 text-center rounded-lg border-2 transition-all cursor-pointer capitalize ${
-                    formData.type === type
-                      ? 'border-handly-600 bg-handly-50'
-                      : 'border-gray-200 bg-white hover:border-handly-300'
-                  }`}
-                >
-                  {type === 'customer' && '👤 Customer'}
-                  {type === 'worker' && '💼 Worker'}
-                  {type === 'business' && '🏢 Business'}
-                </div>
-              </label>
+          <label className="mb-2 block text-sm font-medium text-gray-700">I want to join HANDLY as a:</label>
+          <div className="grid grid-cols-3 gap-2">
+            {(['customer', 'worker', 'business'] as const).map((item) => (
+              <button
+                key={item}
+                type="button"
+                onClick={() => { setRole(item); setError(''); }}
+                className={`rounded-lg border px-2 py-3 text-sm font-semibold capitalize transition-colors ${role === item ? 'border-handly-600 bg-handly-50 text-handly-800' : 'border-gray-200 text-gray-600 hover:border-handly-300'}`}
+              >
+                {item}
+              </button>
             ))}
           </div>
         </div>
       )}
 
-      {/* Email */}
       <div>
-        <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
-          Email Address *
-        </label>
-        <input
-          type="email"
-          id="email"
-          name="email"
-          value={formData.email}
-          onChange={handleChange}
-          placeholder="your@email.com"
-          className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-handly-500 focus:border-transparent"
-          required
-        />
+        <label htmlFor="signup-name" className="mb-1 block text-sm font-medium text-gray-700">Full name *</label>
+        <input id="signup-name" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" required className="w-full rounded-lg border border-gray-300 px-4 py-3 focus:border-handly-500 focus:outline-none focus:ring-2 focus:ring-handly-100" placeholder="Your full name" />
+      </div>
+      <div>
+        <label htmlFor="signup-email" className="mb-1 block text-sm font-medium text-gray-700">Email address *</label>
+        <input id="signup-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" required className="w-full rounded-lg border border-gray-300 px-4 py-3 focus:border-handly-500 focus:outline-none focus:ring-2 focus:ring-handly-100" placeholder="you@example.com" />
+      </div>
+      <div>
+        <label htmlFor="signup-phone" className="mb-1 block text-sm font-medium text-gray-700">Phone number *</label>
+        <input id="signup-phone" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} autoComplete="tel" required className="w-full rounded-lg border border-gray-300 px-4 py-3 focus:border-handly-500 focus:outline-none focus:ring-2 focus:ring-handly-100" placeholder="+234 801 234 5678" />
+      </div>
+      <div>
+        <label htmlFor="signup-password" className="mb-1 block text-sm font-medium text-gray-700">Create password *</label>
+        <input id="signup-password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" minLength={8} required className="w-full rounded-lg border border-gray-300 px-4 py-3 focus:border-handly-500 focus:outline-none focus:ring-2 focus:ring-handly-100" placeholder="At least 8 characters" />
       </div>
 
-      {/* Phone */}
-      <div>
-        <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-1">
-          Phone Number *
-        </label>
-        <input
-          type="tel"
-          id="phone"
-          name="phone"
-          value={formData.phone}
-          onChange={handleChange}
-          placeholder="+234 8XX XXX XXXX"
-          className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-handly-500 focus:border-transparent"
-          required
-        />
-      </div>
-
-      {/* State */}
-      <div>
-        <label htmlFor="state" className="block text-sm font-medium text-gray-700 mb-1">
-          State *
-        </label>
-        <select
-          id="state"
-          name="state"
-          value={formData.state}
-          onChange={handleChange}
-          className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-handly-500 focus:border-transparent"
-          required
-        >
-          <option value="">Select your state</option>
-          {NIGERIAN_STATES.map((state) => (
-            <option key={state} value={state}>
-              {state}
-            </option>
-          ))}
-        </select>
-      </div>
-
-      {/* City */}
-      <div>
-        <label htmlFor="city" className="block text-sm font-medium text-gray-700 mb-1">
-          City/LGA *
-        </label>
-        <input
-          type="text"
-          id="city"
-          name="city"
-          value={formData.city}
-          onChange={handleChange}
-          placeholder="Your city or local government area"
-          className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-handly-500 focus:border-transparent"
-          required
-        />
-      </div>
-
-      {/* Referral Code */}
-      <div>
-        <label htmlFor="referralCode" className="block text-sm font-medium text-gray-700 mb-1">
-          Referral Code (Optional)
-        </label>
-        <input
-          type="text"
-          id="referralCode"
-          name="referralCode"
-          value={formData.referralCode}
-          onChange={handleChange}
-          placeholder="Referred by a friend? Enter their code"
-          className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-handly-500 focus:border-transparent"
-        />
-      </div>
-
-      {/* Error Message */}
-      {error && (
-        <div className="p-3 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm">
-          {error}
-        </div>
+      {role === 'business' && (
+        <>
+          <div>
+            <label htmlFor="business-name" className="mb-1 block text-sm font-medium text-gray-700">Business name *</label>
+            <input id="business-name" value={businessName} onChange={(e) => setBusinessName(e.target.value)} required className="w-full rounded-lg border border-gray-300 px-4 py-3" placeholder="Your business name" />
+          </div>
+          <div>
+            <label htmlFor="business-cac" className="mb-1 block text-sm font-medium text-gray-700">Is your business CAC registered? *</label>
+            <select id="business-cac" value={hasCac} onChange={(e) => setHasCac(e.target.value)} required className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3">
+              <option value="">Select an option</option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+            </select>
+          </div>
+          {hasCac === 'yes' && (
+            <div>
+              <label htmlFor="business-cac-number" className="mb-1 block text-sm font-medium text-gray-700">CAC / RC number *</label>
+              <input id="business-cac-number" value={cacNumber} onChange={(e) => setCacNumber(e.target.value)} required className="w-full rounded-lg border border-gray-300 px-4 py-3" placeholder="Enter CAC / RC number" />
+            </div>
+          )}
+        </>
       )}
 
-      {/* Submit Button */}
-      <button
-        type="submit"
-        disabled={loading}
-        className="w-full bg-handly-600 text-white py-3 rounded-lg hover:bg-handly-700 transition-colors font-medium flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
-      >
-        {loading ? (
-          <>
-            <Loader size={20} className="animate-spin" />
-            Joining...
-          </>
-        ) : (
-          <>
-            Join Waitlist
-            <ArrowRight size={20} />
-          </>
-        )}
-      </button>
+      {role === 'worker' && (
+        <>
+          <div>
+            <label htmlFor="worker-category" className="mb-1 block text-sm font-medium text-gray-700">Service category *</label>
+            <select id="worker-category" value={categoryId} onChange={(e) => updateCategory(e.target.value)} required disabled={loadingMeta || categories.length === 0} className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3">
+              <option value="">{loadingMeta ? 'Loading categories…' : 'Select your service'}</option>
+              {categories.map((item) => (
+                <option key={item.id} value={item.id}>{item.groupName} — {item.name}</option>
+              ))}
+            </select>
+            {selectedCategory?.isOther && (
+              <input value={otherService} onChange={(e) => setOtherService(e.target.value)} className="mt-3 w-full rounded-lg border border-gray-300 px-4 py-3" placeholder="Describe the service you offer *" required />
+            )}
+          </div>
+          {selectedCategory?.signupFields.map((field) => (
+            <div key={field.key}>
+              <label htmlFor={`category-${field.key}`} className="mb-1 block text-sm font-medium text-gray-700">{field.label}{field.required ? ' *' : ''}</label>
+              {field.type === 'select' ? (
+                <select id={`category-${field.key}`} value={categoryDetails[field.key] || ''} required={field.required} onChange={(e) => setCategoryDetails((prev) => ({ ...prev, [field.key]: e.target.value }))} className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3">
+                  <option value="">Select an option</option>
+                  {(field.options || []).map((option) => <option key={option} value={option}>{option}</option>)}
+                </select>
+              ) : (
+                <input id={`category-${field.key}`} type={field.type === 'number' ? 'number' : 'text'} value={categoryDetails[field.key] || ''} required={field.required} maxLength={field.type === 'text' ? (field.maxLength || 128) : undefined} onChange={(e) => setCategoryDetails((prev) => ({ ...prev, [field.key]: e.target.value }))} className="w-full rounded-lg border border-gray-300 px-4 py-3" placeholder={field.hint || field.label} />
+              )}
+            </div>
+          ))}
+          <div>
+            <label htmlFor="years-experience" className="mb-1 block text-sm font-medium text-gray-700">Years of experience *</label>
+            <input id="years-experience" type="number" min="0" step="1" value={yearsExperience} onChange={(e) => setYearsExperience(e.target.value)} required className="w-full rounded-lg border border-gray-300 px-4 py-3" placeholder="e.g. 3" />
+          </div>
+          <div>
+            <label htmlFor="skill-level" className="mb-1 block text-sm font-medium text-gray-700">Skill level *</label>
+            <select id="skill-level" value={skillLevel} onChange={(e) => setSkillLevel(e.target.value)} required className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3">
+              <option value="">Select your level</option>
+              <option value="BEGINNER">Beginner</option>
+              <option value="INTERMEDIATE">Intermediate</option>
+              <option value="EXPERT">Expert</option>
+            </select>
+          </div>
+          <div className="rounded-xl border border-gray-200 bg-gray-50 p-4">
+            <p className="text-sm font-semibold text-gray-900">{compliance?.title || 'Worker compliance agreement'}</p>
+            {compliance?.text && <p className="mt-2 max-h-36 overflow-y-auto whitespace-pre-wrap text-xs leading-5 text-gray-600">{compliance.text}</p>}
+            <label className="mt-3 flex items-start gap-3 text-sm text-gray-700">
+              <input type="checkbox" checked={complianceAccepted} onChange={(e) => setComplianceAccepted(e.target.checked)} className="mt-1" />
+              <span>I have read and agree to the HANDLY worker compliance agreement. *</span>
+            </label>
+          </div>
+        </>
+      )}
 
-      <p className="text-xs text-gray-500 text-center">
-        We'll never spam you. Unsubscribe anytime.
+      <div>
+        <label htmlFor="signup-state" className="mb-1 block text-sm font-medium text-gray-700">State *</label>
+        <select id="signup-state" value={state} onChange={(e) => setState(e.target.value)} required className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3">
+          <option value="">Select your state</option>
+          {NIGERIAN_STATES.map((item) => <option key={item} value={item}>{item}</option>)}
+        </select>
+      </div>
+      <div>
+        <label htmlFor="signup-lga" className="mb-1 block text-sm font-medium text-gray-700">LGA *</label>
+        <input id="signup-lga" value={lga} onChange={(e) => setLga(e.target.value)} required className="w-full rounded-lg border border-gray-300 px-4 py-3" placeholder="Your local government area" />
+      </div>
+      <div>
+        <label htmlFor="agency-code" className="mb-1 block text-sm font-medium text-gray-700">Referral code (optional)</label>
+        <input id="agency-code" value={agencyCode} onChange={(e) => setAgencyCode(e.target.value)} className="w-full rounded-lg border border-gray-300 px-4 py-3" placeholder="Enter a referral code if you have one" />
+      </div>
+
+      {error && <div role="alert" className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">{error}</div>}
+
+      <button type="submit" disabled={loading || (role === 'worker' && loadingMeta)} className="flex w-full items-center justify-center gap-2 rounded-lg bg-handly-600 py-3.5 font-semibold text-white transition-colors hover:bg-handly-700 disabled:cursor-not-allowed disabled:opacity-60">
+        {loading ? <><Loader size={19} className="animate-spin" /> Creating account…</> : <>Create HANDLY account <ArrowRight size={19} /></>}
+      </button>
+      <p className="text-center text-xs text-gray-500">
+        Already have an account? Sign in to HANDLY using the same email and password in the mobile app.
       </p>
     </form>
   );
