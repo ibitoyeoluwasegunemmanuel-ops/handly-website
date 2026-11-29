@@ -25,7 +25,7 @@ Africa's freelancer platform - Modern responsive website built with Next.js, Typ
 - **Contact** (`/contact`) - Contact form and methods
 - **Careers** (`/careers`) - Job listings and team info
 - **Community** (`/community`) - Community channels and events
-- **Admin** (`/admin`) - Analytics dashboard (password protected)
+- **Admin** (`/admin`) - Temporarily unavailable until secure server-side authentication is configured
 
 ## 🛠️ Tech Stack
 
@@ -61,6 +61,12 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ## 📊 Database Setup
 
+Run the SQL migrations in `supabase/migrations/` in filename order. The first migration creates the `waitlist` table and restricts public access to insert-only submissions. The later migrations create internal tables and enable Row Level Security. Do not disable RLS or expose service-role credentials in the browser.
+
+The public waitlist form submits entries only; it does not create an authenticated account or expose existing waitlist records.
+
+The old inline SQL example is retained below only as a reference for the table's original shape; do not run it if the migrations have already been applied.
+
 Create a `waitlist` table in Supabase:
 
 ```sql
@@ -79,7 +85,7 @@ CREATE TABLE waitlist (
 
 ## 🔐 Admin Dashboard
 
-Access at `/admin` with password: `handly2024`
+Admin access is disabled until secure server-side authentication and protected data access are implemented.
 
 ## 🚀 Deployment
 
