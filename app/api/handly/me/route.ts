@@ -23,9 +23,3 @@ export async function GET(request: NextRequest) {
     );
   }
 }
-
-export async function DELETE(request: NextRequest) {
-  const response = NextResponse.json({ success: true });
-  response.cookies.delete(HANDLY_SESSION_COOKIE);
-  return response;
-}
