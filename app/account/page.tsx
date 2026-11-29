@@ -1,6 +1,7 @@
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
+import EmailVerification from '@/components/EmailVerification';
 import { HANDLY_SESSION_COOKIE, handlyApiRequest } from '@/lib/handly-api';
 
 export const dynamic = 'force-dynamic';
@@ -45,6 +46,7 @@ export default async function AccountPage() {
           <div><dt className="text-xs font-semibold uppercase tracking-wide text-gray-400">State</dt><dd className="mt-1 font-medium text-gray-900">{state || 'Not set'}</dd></div>
           <div><dt className="text-xs font-semibold uppercase tracking-wide text-gray-400">LGA</dt><dd className="mt-1 font-medium text-gray-900">{lga || 'Not set'}</dd></div>
         </dl>
+        <EmailVerification />
         <div className="mt-8 flex flex-wrap gap-3">
           <Link href="/" className="rounded-full bg-handly-600 px-6 py-3 text-sm font-semibold text-white hover:bg-handly-700">Back to HANDLY</Link>
           <form action="/api/handly/logout" method="post"><button type="submit" className="rounded-full border border-gray-300 px-6 py-3 text-sm font-semibold text-gray-700 hover:border-gray-500">Sign out</button></form>
