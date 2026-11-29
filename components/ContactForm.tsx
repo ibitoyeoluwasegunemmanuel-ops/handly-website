@@ -63,7 +63,8 @@ export default function ContactForm({ onSuccess }: ContactFormProps) {
       });
 
       if (!response.ok) {
-        throw new Error('Failed to send message');
+        const result = await response.json().catch(() => ({}));
+        throw new Error(result.error || 'Unable to send your message right now.');
       }
 
       setSuccess(true);
@@ -106,7 +107,7 @@ export default function ContactForm({ onSuccess }: ContactFormProps) {
           Thank you for reaching out. We'll get back to you as soon as possible.
         </p>
         <p className="text-sm text-handly-600">
-          Check your email for confirmation.
+          If you do not hear from us, please email hello@handly.africa.
         </p>
       </div>
     );
