@@ -107,7 +107,7 @@ export default function ContactForm({ onSuccess }: ContactFormProps) {
           Thank you for reaching out. We'll get back to you as soon as possible.
         </p>
         <p className="text-sm text-handly-600">
-          If you do not hear from us, please email hello@handly.africa.
+          If you need urgent assistance, email handlysupport@gmail.com or message us on WhatsApp at +234 907 653 0908.
         </p>
       </div>
     );
