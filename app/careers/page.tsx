@@ -1,133 +1,71 @@
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { ArrowRight, BriefcaseBusiness, Bell, Handshake, Users } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Careers at HANDLY - Join Our Team',
-  description: 'Join the HANDLY team and help us empower African freelancers.',
+ title: 'Careers at HANDLY',
+ description: 'Explore career opportunities and ways to contribute to the HANDLY ecosystem.',
 };
 
+const pathways = [
+ { title: 'Full-time roles', text: 'Join the team working on the HANDLY product, operations and growth.', icon: BriefcaseBusiness },
+ { title: 'Internships & early careers', text: 'Build practical experience while contributing to meaningful work.', icon: Users },
+ { title: 'Independent contributors', text: 'Explore project-based and specialist opportunities with HANDLY.', icon: Handshake },
+];
+
 export default function CareersPage() {
-  return (
-    <div>
-      {/* Hero */}
-      <section className="bg-gradient-to-b from-blue-50 to-white py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">Join Our Team</h1>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Help us build the future of African freelancing. We're looking for talented individuals who are passionate about our mission.
-          </p>
-        </div>
-      </section>
-
-      {/* Open Positions */}
-      <section className="py-16">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold text-gray-900 mb-12">Open Positions</h2>
-          <div className="space-y-4">
-            {[
-              {
-                title: 'Senior Backend Engineer',
-                department: 'Engineering',
-                location: 'Remote (Africa-based)',
-              },
-              {
-                title: 'Mobile Developer (React Native)',
-                department: 'Engineering',
-                location: 'Remote (Africa-based)',
-              },
-              {
-                title: 'Product Manager',
-                department: 'Product',
-                location: 'Remote (Africa-based)',
-              },
-              {
-                title: 'Community Manager',
-                department: 'Community',
-                location: 'Remote (Africa-based)',
-              },
-              {
-                title: 'Marketing Manager',
-                department: 'Marketing',
-                location: 'Remote (Africa-based)',
-              },
-            ].map((job, index) => (
-              <div key={index} className="bg-white p-6 rounded-lg border border-gray-200 hover:shadow-lg transition-shadow">
-                <div className="flex flex-col md:flex-row md:items-center md:justify-between">
-                  <div className="flex-1">
-                    <h3 className="text-xl font-semibold text-gray-900 mb-2">{job.title}</h3>
-                    <div className="flex gap-4 text-gray-600">
-                      <span>{job.department}</span>
-                      <span>•</span>
-                      <span>{job.location}</span>
-                    </div>
-                  </div>
-                  <button className="mt-4 md:mt-0 px-6 py-2 border-2 border-blue-600 text-blue-600 rounded-lg hover:bg-blue-50 transition-colors font-medium">
-                    Apply Now
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-12 p-8 bg-blue-50 rounded-lg text-center">
-            <p className="text-lg text-gray-700">
-              Don't see a role that fits? We're always looking for talented people.
-            </p>
-            <a
-              href="mailto:careers@handly.africa"
-              className="inline-block mt-4 px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium"
-            >
-              Send Your Resume
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* Culture & Values */}
-      <section className="bg-gray-50 py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold text-gray-900 mb-12 text-center">Why Work at HANDLY?</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {[
-              {
-                icon: '🚀',
-                title: 'Impact',
-                description: 'Build products that empower millions of Africans to achieve their goals.',
-              },
-              {
-                icon: '🌍',
-                title: 'Growth',
-                description: 'Work with a team of talented individuals and grow your skills.',
-              },
-              {
-                icon: '🤝',
-                title: 'Community',
-                description: 'Be part of a supportive team that values collaboration and innovation.',
-              },
-              {
-                icon: '💪',
-                title: 'Flexibility',
-                description: 'Work remotely and enjoy a flexible schedule that works for you.',
-              },
-              {
-                icon: '🎓',
-                title: 'Learning',
-                description: 'Continuous learning opportunities and professional development budget.',
-              },
-              {
-                icon: '⭐',
-                title: 'Equity',
-                description: 'Top performers have the opportunity to earn equity in the company.',
-              },
-            ].map((item, index) => (
-              <div key={index} className="bg-white p-8 rounded-lg border border-gray-200">
-                <div className="text-4xl mb-4">{item.icon}</div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-2">{item.title}</h3>
-                <p className="text-gray-600">{item.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+ return (
+  <div className="bg-white">
+   <section className="hero-surface relative overflow-hidden pt-40 pb-20 lg:pt-48 lg:pb-28">
+    <div className="hero-orb hero-orb-one" />
+    <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 xl:px-12">
+     <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#b8f28a]">Careers at HANDLY</p>
+     <h1 className="mt-6 max-w-4xl text-5xl font-extrabold leading-[1.02] tracking-[-0.07em] text-white sm:text-6xl lg:text-7xl">Help build a more connected way to work.</h1>
+     <p className="mt-7 max-w-2xl text-base leading-8 text-white/70 sm:text-lg">HANDLY brings customers, skilled professionals and businesses together. We are interested in people who want to help build useful products and real-world opportunities.</p>
+     <Link href="/contact?topic=careers" className="button-lime mt-9">Talk to our team <ArrowRight size={17} /></Link>
     </div>
-  );
+   </section>
+
+   <section className="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 lg:py-24 xl:px-12">
+    <div className="max-w-2xl">
+     <p className="section-kicker">Ways to contribute</p>
+     <h2 className="section-title mt-4">Bring your experience. Help move the work forward.</h2>
+    </div>
+    <div className="mt-12 grid gap-4 md:grid-cols-3">
+     {pathways.map((pathway) => {
+      const Icon = pathway.icon;
+      return <article key={pathway.title} className="audience-card">
+       <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#e7f4ec] text-[#0e6b55]"><Icon size={22} /></span>
+       <h3 className="mt-8 text-xl font-bold text-[#0a3028]">{pathway.title}</h3>
+       <p className="mt-3 text-sm leading-7 text-[#6d7d75]">{pathway.text}</p>
+      </article>;
+     })}
+    </div>
+   </section>
+
+   <section className="bg-[#f3f8f4] py-20 lg:py-24">
+    <div className="mx-auto max-w-[1000px] px-5 sm:px-8">
+     <div className="rounded-[2rem] border border-[#dce9df] bg-white p-7 shadow-[0_18px_55px_rgba(7,61,51,.06)] sm:p-12">
+      <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#e7f4ec] text-[#0e6b55]"><Bell size={22} /></span>
+      <p className="section-kicker mt-7">Current vacancies</p>
+      <h2 className="mt-3 text-3xl font-extrabold tracking-[-0.055em] text-[#0a3028] sm:text-4xl">No published vacancies at the moment.</h2>
+      <p className="mt-5 max-w-2xl text-[15px] leading-8 text-[#6d7d75]">We will list opportunities here when they have been confirmed and published by the HANDLY team. We do not want to advertise roles that are not currently open.</p>
+      <Link href="/contact?topic=careers" className="button-green mt-8">Register your interest <ArrowRight size={17} /></Link>
+      <p className="mt-4 text-xs leading-6 text-[#8a9890]">Submitting an enquiry is not a job application and does not guarantee a vacancy.</p>
+     </div>
+    </div>
+   </section>
+
+   <section className="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 lg:py-24 xl:px-12">
+    <div className="flex flex-col gap-7 rounded-[2rem] bg-[#b9f188] px-7 py-10 sm:px-12 lg:flex-row lg:items-center lg:justify-between">
+     <div className="max-w-2xl">
+      <p className="text-[11px] font-extrabold uppercase tracking-[0.19em] text-[#275b3a]">Work with us</p>
+      <h2 className="mt-4 text-3xl font-extrabold tracking-[-0.06em] text-[#073d33] sm:text-4xl">Have a skill or idea that could help HANDLY?</h2>
+      <p className="mt-4 text-sm leading-7 text-[#315d43]">Tell us about your experience and the kind of opportunity you are interested in.</p>
+     </div>
+     <Link href="/contact?topic=careers" className="button-dark shrink-0">Contact HANDLY <ArrowRight size={17} /></Link>
+    </div>
+   </section>
+  </div>
+ );
 }
