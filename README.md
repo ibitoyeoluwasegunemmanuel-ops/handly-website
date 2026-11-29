@@ -1,99 +1,79 @@
 # HANDLY Website
 
-Africa's freelancer platform - Modern responsive website built with Next.js, TypeScript, and Tailwind CSS.
+The HANDLY public website is built with Next.js, TypeScript and Tailwind CSS.
 
-## 🚀 Features
+## Stack
 
-- **Modern Responsive Design** - Works seamlessly on mobile, tablet, and desktop
-- **Waitlist Management** - Email capture with state/city tracking and referral system
-- **Analytics Dashboard** - Admin panel to track waitlist growth and demographics
-- **Multiple Pages** - Home, About, How It Works, Blog, FAQ, Careers, Contact, Community
-- **Supabase Integration** - Secure database for waitlist entries
-- **Social Integration** - WhatsApp, Telegram, Twitter, LinkedIn links
-- **SEO Optimized** - Proper meta tags and structured content
-- **Performance** - Fast loading with optimized assets
+- **Website hosting:** Vercel
+- **Database and authentication platform:** Supabase
+- **Application:** Next.js App Router and TypeScript
+- **Styling:** Tailwind CSS
+- **Icons:** Lucide React
 
-## 📋 Pages
+Railway is not part of the current website architecture. Add it only if a separately deployed service or background worker becomes necessary.
 
-- **Homepage** (`/`) - Hero section, features, stats counter, testimonials, CTA
-- **Waitlist** (`/waitlist`) - Join waitlist with state/city selection
-- **About** (`/about`) - Company mission, values, team
-- **How It Works** (`/how-it-works`) - Step-by-step guides for customers and workers
-- **FAQ** (`/faq`) - Frequently asked questions
-- **Blog** (`/blog`) - Blog posts and insights
-- **Testimonials** (`/testimonials`) - Success stories
-- **Contact** (`/contact`) - Contact form and methods
-- **Careers** (`/careers`) - Job listings and team info
-- **Community** (`/community`) - Community channels and events
-- **Admin** (`/admin`) - Temporarily unavailable until secure server-side authentication is configured
+## Main pages
 
-## 🛠️ Tech Stack
+- `/` — Homepage
+- `/customers` — Customer information
+- `/workers` — Worker information
+- `/businesses` — Business information
+- `/waitlist` — Waitlist registration
+- `/investors` — Investor information
+- `/company` — Company overview
+- `/roadmap` — Product roadmap
+- `/traction` — Metrics overview
+- `/contact` — Direct email and WhatsApp support
+- `/admin` — Temporarily unavailable until secure server-side authentication is implemented
 
-- **Framework**: Next.js 15+ with App Router
-- **Language**: TypeScript
-- **Styling**: Tailwind CSS
-- **Database**: Supabase (PostgreSQL)
-- **Icons**: Lucide React
-- **Deployment Ready**: Vercel, AWS, or any Node.js host
+## Local development
 
-## 🚀 Quick Start
-
-### Prerequisites
-- Node.js 18+
-- npm or yarn
-
-### Installation
+Requirements: Node.js and npm.
 
 ```bash
-# Install dependencies
 npm install
-
-# Create environment file
 cp .env.example .env.local
-
-# Add your configuration to .env.local
-
-# Run development server
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Configure the following public Supabase settings in `.env.local` and in the HANDLY Vercel project:
 
-## 📊 Database Setup
-
-Run the SQL migrations in `supabase/migrations/` in filename order. The first migration creates the `waitlist` table and restricts public access to insert-only submissions. The later migrations create internal tables and enable Row Level Security. Do not disable RLS or expose service-role credentials in the browser.
-
-The public waitlist form submits entries only; it does not create an authenticated account or expose existing waitlist records.
-
-The old inline SQL example is retained below only as a reference for the table's original shape; do not run it if the migrations have already been applied.
-
-Create a `waitlist` table in Supabase:
-
-```sql
-CREATE TABLE waitlist (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  email VARCHAR(255) NOT NULL UNIQUE,
-  phone VARCHAR(20) NOT NULL,
-  type VARCHAR(50) NOT NULL,
-  state VARCHAR(100),
-  city VARCHAR(100),
-  referral_code VARCHAR(50),
-  referred_by VARCHAR(255),
-  created_at TIMESTAMP DEFAULT now()
-);
+```env
+NEXT_PUBLIC_SUPABASE_URL=https://YOUR_HANDLY_PROJECT.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=YOUR_PUBLISHABLE_OR_ANON_KEY
 ```
 
-## 🔐 Admin Dashboard
+Never put a Supabase service-role key in a `NEXT_PUBLIC_*` variable or browser code.
 
-Admin access is disabled until secure server-side authentication and protected data access are implemented.
+## Supabase database setup
 
-## 🚀 Deployment
+Run the migrations in `supabase/migrations/` in filename order:
 
-```bash
-npm run build
-npm start
-```
+1. `000_create_waitlist_table.sql`
+2. `001_create_users_table.sql`
+3. `002_create_metrics_table.sql`
+4. `003_create_waitlist_users_mapping.sql`
+5. `004_secure_internal_tables.sql`
 
----
+The public waitlist table allows anonymous INSERT only. It does not allow public reads of names, email addresses or phone numbers. Internal user, metrics and mapping tables are protected by Row Level Security and are not exposed to anonymous visitors.
 
-Built with ❤️ for Africa
+A waitlist submission is not an authenticated user account. Account registration, admin access and app account linking require a separate trusted server-side implementation.
+
+## Current setup limitations
+
+- The repository contains the database migrations, but they have not yet been applied to a confirmed active HANDLY Supabase project.
+- The connected Supabase workspace currently exposes WorldScope News and JARVIS projects only; neither is HANDLY.
+- Contact support is available through `handlysupport@gmail.com` and WhatsApp `+234 907 653 0908`.
+- The old contact form email-delivery endpoint is intentionally disabled until an email/ticket provider is configured.
+- The admin dashboard remains locked. The former client-side password has been removed.
+- Metrics display only verified data; unavailable figures should remain blank rather than be estimated.
+
+## Verification before launch
+
+1. Identify or create the correct HANDLY Supabase project.
+2. Apply and verify all five migrations.
+3. Add the Supabase URL and publishable/anon key to the HANDLY Vercel project.
+4. Submit a test waitlist entry and confirm it appears in Supabase.
+5. Confirm anonymous SELECT requests are denied for waitlist and internal tables.
+6. Run `npm run type-check` and `npm run build`.
+7. Verify the production deployment before announcing the changes as live.
