@@ -42,7 +42,7 @@ export default async function AccountPage() {
         <p className="mt-2 text-gray-500">You are signed in to the same account system used by the HANDLY mobile app.</p>
         <dl className="mt-8 grid gap-5 border-t border-gray-100 pt-7 sm:grid-cols-2">
           <div><dt className="text-xs font-semibold uppercase tracking-wide text-gray-400">Email</dt><dd className="mt-1 font-medium text-gray-900">{email || 'Not available'}</dd></div>
-          <div><dt className="text-xs font-semibold uppercase tracking-wide text-gray-400">Account type</dt><dd className="mt-1 font-medium text-gray-900">{role}</dd></div>
+          <div><dt className="text-xs font-semibold uppercase tracking-wide text-gray-400">Account type</dt><dd className="mt-1 font-medium text-gray-900">{role === 'worker' ? 'Service provider' : role.charAt(0).toUpperCase() + role.slice(1)}</dd></div>
           <div><dt className="text-xs font-semibold uppercase tracking-wide text-gray-400">State</dt><dd className="mt-1 font-medium text-gray-900">{state || 'Not set'}</dd></div>
           <div><dt className="text-xs font-semibold uppercase tracking-wide text-gray-400">LGA</dt><dd className="mt-1 font-medium text-gray-900">{lga || 'Not set'}</dd></div>
         </dl>
