@@ -1,5 +1,4 @@
 import { permanentRedirect } from 'next/navigation';
-
-export default function Page() {
-  permanentRedirect('/investors');
+export default function TractionPage() {
+  permanentRedirect('/roadmap');
 }
