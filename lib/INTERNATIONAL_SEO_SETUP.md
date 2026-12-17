@@ -1,3 +1,5 @@
+> **Planning only:** HANDLY currently has no verified country subdomains or owned custom domain in this project. Any `handly.app` subdomain examples in this document are hypothetical; do not publish them, configure DNS for them, or submit them to search engines until domain ownership and country operations are confirmed.
+
 # International & Multi-Country SEO Setup Guide
 
 This guide provides instructions for preparing the HANDLY website for expansion to multiple countries.
@@ -244,7 +246,7 @@ export const metadata: Metadata = {
       'en-NG': 'https://ng.handly.app',
       'en-GH': 'https://gh.handly.app',
       'en-KE': 'https://ke.handly.app',
-      'x-default': 'https://handly.app',
+      'x-default': 'https://handly-website.vercel.app',
     },
   },
 };
