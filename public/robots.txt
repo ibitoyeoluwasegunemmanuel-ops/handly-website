@@ -1,30 +1,12 @@
-# HANDLY SEO Configuration
 User-agent: *
 Allow: /
-Disallow: /admin
 Disallow: /api/
-Disallow: /*.json
-Disallow: /contact?*
-Allow: /sitemap.xml
+Disallow: /account
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /founder/dashboard
+Disallow: /login
+Disallow: /forgot-password
+Disallow: /reset-password
 
-# Specific crawlers
-User-agent: Googlebot
-Allow: /
-Crawl-delay: 0
-
-User-agent: Bingbot
-Allow: /
-Crawl-delay: 1
-
-# Avoid crawling dynamic URLs
-User-agent: *
-Disallow: /*?*sort=
-Disallow: /*?*filter=
-Disallow: /*?*page=
-
-# Sitemaps
-Sitemap: https://handly.app/sitemap.xml
-Sitemap: https://handly.app/sitemap-blog.xml
-
-# Host preference
-Host: https://handly.app
+Sitemap: https://handly-website.vercel.app/sitemap.xml
