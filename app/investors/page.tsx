@@ -1,194 +1,25 @@
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Building2, Compass, Layers3, ShieldCheck } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Investors – HANDLY',
-  description: 'Join us in transforming work across Africa. Explore investment opportunities with HANDLY.',
+  title: 'HANDLY | Investor and Strategic Partner Enquiries',
+  description: 'Explore HANDLY’s Nigerian-first services and local-commerce marketplace, the current product stage and the planned ecosystem roadmap.',
+  alternates: { canonical: '/investors' },
 };
 
+const pillars = [
+  { icon: Compass, title: 'A practical starting market', description: 'The live product focuses on service-provider discovery and local businesses, including product listings.' },
+  { icon: Layers3, title: 'A connected platform direction', description: 'The wider roadmap brings related everyday services into one ecosystem over time, without claiming every module is already live.' },
+  { icon: ShieldCheck, title: 'Trust and transaction clarity', description: 'Nearby discovery, clear provider and seller information, and escrow-supported payment flows for eligible transactions are central product priorities.' },
+];
+
 export default function InvestorsPage() {
-  return (
-    <div className="bg-white">
-      {/* Hero */}
-      <section className="pt-40 pb-24 lg:pt-48 lg:pb-28">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <p className="text-sm font-semibold text-handly-600 uppercase tracking-widest mb-6">Investor Relations</p>
-            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-gray-900 tracking-tight leading-[1.05] mb-8">
-              Building a better way to find and deliver local services.
-            </h1>
-            <p className="text-lg sm:text-xl text-gray-500 leading-relaxed max-w-2xl mb-10">
-              HANDLY is building a two-sided marketplace that helps people find trusted local service providers. We are opening conversations with strategic investors and partners.
-            </p>
-            <Link
-              href="/contact"
-              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-handly-600 text-white rounded-full font-semibold hover:bg-handly-700 transition-all duration-300 hover:scale-[1.03] active:scale-[0.98]"
-            >
-              Request the Deck
-              <ArrowRight size={18} />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Current status */}
-      <section className="py-20 border-y border-gray-900/5 bg-gray-50/70">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <p className="text-sm font-semibold text-handly-600 uppercase tracking-widest mb-8">Current status</p>
-          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
-            {[
-              'Designed for customers and service professionals',
-              'Nigeria-first marketplace approach',
-              'Product development and marketplace operations',
-              'Expanding across Nigeria',
-              'Seeking strategic investors & partners',
-            ].map((item) => (
-              <li key={item} className="flex items-start gap-3">
-                <span className="w-5 h-5 rounded-full bg-handly-100 text-handly-700 flex items-center justify-center text-[11px] font-bold shrink-0 mt-0.5">✓</span>
-                <span className="text-[15px] font-medium text-gray-800">{item}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* Market */}
-      <section className="py-28">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="max-w-2xl mb-16">
-            <p className="text-sm font-semibold text-handly-600 uppercase tracking-widest mb-4">The opportunity</p>
-            <h2 className="text-4xl sm:text-5xl font-bold text-gray-900 tracking-tight">
-              A large, fragmented services economy.
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-16">
-            {[
-              { label: 'Fragmented discovery', desc: 'Customers often rely on informal referrals and scattered channels to find dependable local service providers.' },
-              { label: 'Trust and visibility', desc: 'Workers need better ways to present their skills, build credibility, and reach customers.' },
-              { label: 'Digital coordination', desc: 'A structured marketplace can make service discovery, booking, communication, and follow-up easier to manage.' },
-            ].map((m) => (
-              <div key={m.label}>
-                <p className="text-lg font-bold text-gray-900 mb-4">{m.label}</p>
-                <div className="h-px bg-gray-900/10 mb-6" />
-                <p className="text-[15px] text-gray-500 leading-relaxed">{m.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Why now */}
-      <section className="py-28 bg-gray-50/70">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="max-w-2xl mb-16">
-            <p className="text-sm font-semibold text-handly-600 uppercase tracking-widest mb-4">Why HANDLY</p>
-            <h2 className="text-4xl sm:text-5xl font-bold text-gray-900 tracking-tight">
-              Why this problem matters.
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-14">
-            {[
-              {
-                title: 'Local-market opportunity',
-                desc: 'No mature competitor is doing this across Africa. We\'re setting the standard while the market is still forming.',
-              },
-              {
-                title: 'Network effects',
-                desc: 'Every new worker makes the platform more valuable to customers — and vice versa. Growth compounds on both sides.',
-              },
-              {
-                title: 'Built for the market',
-                desc: 'Local payments, verification designed for African context, and a team that lives the problem daily.',
-              },
-              {
-                title: 'Two products in one',
-                desc: 'Instant booking for urgent needs, marketplace bidding for planned work. Two demand engines, one supply base.',
-              },
-            ].map((item, idx) => (
-              <div key={item.title} className="flex gap-6">
-                <p className="text-sm font-bold text-handly-600 pt-1">{String(idx + 1).padStart(2, '0')}</p>
-                <div>
-                  <h3 className="text-xl font-bold text-gray-900 mb-2.5">{item.title}</h3>
-                  <p className="text-[15px] text-gray-500 leading-relaxed">{item.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Roadmap */}
-      <section className="py-28">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="max-w-2xl mb-16">
-            <p className="text-sm font-semibold text-handly-600 uppercase tracking-widest mb-4">Roadmap</p>
-            <h2 className="text-4xl sm:text-5xl font-bold text-gray-900 tracking-tight">
-              Where this goes.
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10">
-            {[
-              { phase: 'Phase 1', title: 'Scale across Nigeria', desc: 'Deepen supply and demand in every major state.' },
-              { phase: 'Phase 2', title: 'Expand across Africa', desc: 'Replicate the playbook in new markets.' },
-              { phase: 'Phase 3', title: 'AI matching', desc: 'Smarter dispatch, pricing, and quality prediction.' },
-              { phase: 'Phase 4', title: 'Business tools', desc: 'Management tools for workers and SMEs.' },
-              { phase: 'Phase 5', title: 'Pan-African marketplace', desc: 'The default way Africa hires local services.' },
-            ].map((item, idx) => (
-              <div key={item.phase}>
-                <p className="text-sm font-bold text-handly-600 mb-5">{String(idx + 1).padStart(2, '0')}</p>
-                <div className="h-px bg-gray-900/10 mb-7" />
-                <p className="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-2">{item.phase}</p>
-                <h3 className="text-lg font-bold text-gray-900 mb-2.5">{item.title}</h3>
-                <p className="text-[14px] text-gray-500 leading-relaxed">{item.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Funding approach */}
-      <section className="py-28 bg-gray-50/70">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <p className="text-sm font-semibold text-handly-600 uppercase tracking-widest mb-4">Funding approach</p>
-            <h2 className="text-4xl sm:text-5xl font-bold text-gray-900 tracking-tight">Capital tied to execution.</h2>
-            <p className="mt-6 text-[15px] leading-relaxed text-gray-500">
-              HANDLY is exploring strategic investment to strengthen the product, improve marketplace
-              operations, grow verified customer and worker participation, and expand responsibly.
-              Funding amount, valuation, and round structure will be shared directly with qualified
-              prospective investors once confirmed.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="pb-28">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="relative overflow-hidden rounded-[2.5rem] bg-handly-900 px-8 py-20 sm:px-16 text-center">
-            <div className="absolute inset-0 bg-gradient-to-br from-handly-800 via-handly-900 to-[#031a17]" />
-            <div className="relative max-w-2xl mx-auto">
-              <h2 className="text-4xl sm:text-5xl font-bold text-white tracking-tight mb-6">
-                Let's talk.
-              </h2>
-              <p className="text-lg text-handly-100/80 mb-10">
-                We're speaking with potential investors and strategic partners. Contact us to discuss the opportunity and request further information.
-              </p>
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-white text-gray-900 rounded-full font-semibold hover:bg-handly-50 transition-all duration-300 hover:scale-[1.03] shadow-lg shadow-black/10"
-              >
-                Schedule a Call
-                <ArrowRight size={18} />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
-  );
+  return <main className="bg-white">
+    <section className="bg-[#082b25] px-6 pb-20 pt-36 text-white lg:px-8 lg:pb-24 lg:pt-44"><div className="mx-auto max-w-7xl"><p className="text-sm font-bold uppercase tracking-[0.18em] text-emerald-200">Investor and partner relations</p><h1 className="mt-6 max-w-4xl text-5xl font-bold leading-tight tracking-tight sm:text-6xl">Building a connected marketplace for everyday needs.</h1><p className="mt-7 max-w-3xl text-lg leading-relaxed text-emerald-50/80">HANDLY is a Nigerian-first marketplace connecting customers with service providers, local businesses and product sellers. The company is developing the broader ecosystem in stages and welcomes relevant investor and strategic-partner conversations.</p><Link href="/contact" className="mt-9 inline-flex items-center gap-2 rounded-full bg-white px-7 py-4 font-semibold text-[#082b25]">Start a conversation <ArrowRight size={18}/></Link></div></section>
+    <section className="mx-auto max-w-7xl px-6 py-20 lg:px-8"><p className="text-sm font-bold uppercase tracking-[0.18em] text-emerald-700">Current product scope</p><h2 className="mt-4 max-w-3xl text-3xl font-bold tracking-tight">What is live versus what is planned.</h2><div className="mt-9 grid gap-6 md:grid-cols-2"><div className="rounded-3xl border border-emerald-200 bg-emerald-50 p-8"><p className="text-xs font-bold uppercase tracking-wider text-emerald-800">Live focus</p><h3 className="mt-4 text-2xl font-bold">Services and local commerce</h3><ul className="mt-5 space-y-3 text-sm leading-relaxed text-gray-700"><li>• Service-provider discovery and profiles</li><li>• Business profiles and product listings</li><li>• Nearby discovery</li><li>• Escrow-supported flows for eligible transactions</li></ul></div><div className="rounded-3xl border border-gray-200 p-8"><p className="text-xs font-bold uppercase tracking-wider text-amber-800">Planned modules</p><h3 className="mt-4 text-2xl font-bold">The wider HANDLY ecosystem</h3><ul className="mt-5 space-y-3 text-sm leading-relaxed text-gray-700"><li>• HANDLY Ride</li><li>• HANDLY Logistics</li><li>• HANDLY Housing</li><li>• HANDLY Pay</li></ul><p className="mt-4 text-xs leading-relaxed text-gray-500">These modules are not represented as live. Timing depends on readiness, partnerships and applicable approvals.</p></div></div></section>
+    <section className="bg-gray-50 py-20"><div className="mx-auto max-w-7xl px-6 lg:px-8"><h2 className="max-w-2xl text-3xl font-bold tracking-tight">The platform’s strategic foundations.</h2><div className="mt-10 grid gap-7 md:grid-cols-3">{pillars.map(item=>{const Icon=item.icon;return <article key={item.title} className="rounded-2xl bg-white p-7"><Icon size={24} className="text-emerald-700"/><h3 className="mt-5 font-bold">{item.title}</h3><p className="mt-2 text-sm leading-relaxed text-gray-600">{item.description}</p></article>})}</div></div></section>
+    <section className="mx-auto max-w-7xl px-6 py-20 lg:px-8"><div className="grid gap-8 md:grid-cols-2"><div><p className="text-sm font-bold uppercase tracking-[0.18em] text-emerald-700">Founder</p><h2 className="mt-4 text-3xl font-bold">Ibitoye Oluwasegun Emmanuel</h2><p className="mt-4 leading-relaxed text-gray-600">Founder-led product development with experience across banking operations, product planning and digital ventures.</p><Link href="/founder" className="mt-5 inline-flex items-center gap-2 font-semibold text-emerald-700">Read founder profile <ArrowRight size={17}/></Link></div><div><p className="text-sm font-bold uppercase tracking-[0.18em] text-emerald-700">Transparency</p><h2 className="mt-4 text-3xl font-bold">Evidence before metrics.</h2><p className="mt-4 leading-relaxed text-gray-600">This public page does not publish unverified user counts, revenue, retention, geographic coverage or growth claims. Detailed operating metrics and supporting evidence should be shared directly when they are verified and ready for review.</p><Link href="/roadmap" className="mt-5 inline-flex items-center gap-2 font-semibold text-emerald-700">Review product roadmap <ArrowRight size={17}/></Link></div></div></section>
+    <section className="bg-[#082b25] py-16 text-white"><div className="mx-auto flex max-w-7xl flex-col gap-6 px-6 sm:flex-row sm:items-center sm:justify-between lg:px-8"><div><h2 className="text-2xl font-bold">Interested in HANDLY?</h2><p className="mt-2 text-sm text-emerald-50/75">Get in touch to discuss investment, partnerships or the product roadmap.</p></div><Link href="/contact" className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-[#082b25]">Contact the team <ArrowRight size={17}/></Link></div></section>
+  </main>;
 }
