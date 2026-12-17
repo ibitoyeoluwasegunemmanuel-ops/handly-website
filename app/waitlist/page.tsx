@@ -3,8 +3,8 @@ import WaitlistForm from '@/components/WaitlistForm';
 import { UserPlus, ShieldCheck, Smartphone } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Create Your HANDLY Account',
-  description: 'Create your HANDLY customer, worker, or business account using the same account system as the mobile app.',
+  title: 'Create a HANDLY Account | Customer, Service Provider or Business',
+  description: 'Create your HANDLY customer, service-provider, or business account using the same account system as the mobile app.',
 };
 
 const benefits = [
@@ -16,7 +16,7 @@ const benefits = [
   {
     icon: <ShieldCheck size={20} className="text-handly-600" />,
     title: 'Role-based onboarding',
-    desc: 'Choose customer, worker, or business and complete the details required for that account type.',
+    desc: 'Choose customer, service provider, or business and complete the details required for that account type.',
   },
   {
     icon: <Smartphone size={20} className="text-handly-600" />,
@@ -38,7 +38,7 @@ export default function WaitlistPage() {
               <span className="text-handly-600">Get started.</span>
             </h1>
             <p className="mb-12 max-w-md text-lg leading-relaxed text-gray-500">
-              Create a HANDLY account as a customer, worker, or business. Your details are saved in HANDLY's existing account system.
+              Create a HANDLY account as a customer, service provider, or business. Your details are saved in HANDLY's existing account system.
             </p>
             <div className="space-y-8">
               {benefits.map((item) => (
