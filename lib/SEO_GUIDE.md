@@ -1,3 +1,5 @@
+> **Current host:** `https://handly-website.vercel.app`. Update all canonical references only after HANDLY owns and connects a custom domain. Do not treat a sample domain as owned or live.
+
 # SEO Implementation Guide
 
 This guide shows how to implement proper SEO metadata and structured data on your HANDLY pages.
@@ -27,9 +29,9 @@ import { getBreadcrumbSchema } from '@/lib/schema';
 
 export default function ArticlePage() {
   const schema = getBreadcrumbSchema([
-    { name: 'Home', url: 'https://handly.app' },
-    { name: 'Resources', url: 'https://handly.app/resources' },
-    { name: 'Article Title', url: 'https://handly.app/article' },
+    { name: 'Home', url: 'https://handly-website.vercel.app' },
+    { name: 'Resources', url: 'https://handly-website.vercel.app/resources' },
+    { name: 'Article Title', url: 'https://handly-website.vercel.app/article' },
   ]);
 
   return (
@@ -194,11 +196,11 @@ export default function ArticlePage() {
   const articleData = {
     title: 'Article Title',
     description: 'Article description...',
-    image: 'https://handly.app/article-image.jpg',
+    image: 'https://handly-website.vercel.app/article-image.jpg',
     datePublished: '2026-06-01',
     dateModified: '2026-06-10',
     author: 'HANDLY',
-    url: 'https://handly.app/article',
+    url: 'https://handly-website.vercel.app/article',
   };
 
   return (
@@ -270,7 +272,7 @@ Events are automatically tracked via the analytics system:
 ## 10. Environment Variables Required
 
 ```env
-NEXT_PUBLIC_SITE_URL=https://handly.app
+NEXT_PUBLIC_SITE_URL=https://handly-website.vercel.app
 NEXT_PUBLIC_GA_ID=G-XXXXXXXXXXXX
 ```
 

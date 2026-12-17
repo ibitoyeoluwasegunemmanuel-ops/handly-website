@@ -1,44 +1,26 @@
-import { MetadataRoute } from 'next';
+import type { MetadataRoute } from 'next';
+import { blogPosts } from '@/lib/blog-posts';
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://handly.app';
+const baseUrl = 'https://handly-website.vercel.app';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = [
-    // Main pages
-    { url: baseUrl, changeFrequency: 'weekly' as const, priority: 1 },
-    
-    // Platform pages
-    { url: `${baseUrl}/customers`, changeFrequency: 'monthly' as const, priority: 0.9 },
-    { url: `${baseUrl}/workers`, changeFrequency: 'monthly' as const, priority: 0.9 },
-    { url: `${baseUrl}/businesses`, changeFrequency: 'monthly' as const, priority: 0.9 },
-    
-    // Investor pages
-    { url: `${baseUrl}/investors`, changeFrequency: 'weekly' as const, priority: 0.95 },
-    { url: `${baseUrl}/company`, changeFrequency: 'monthly' as const, priority: 0.8 },
-    { url: `${baseUrl}/roadmap`, changeFrequency: 'monthly' as const, priority: 0.8 },
-    { url: `${baseUrl}/traction`, changeFrequency: 'weekly' as const, priority: 0.9 },
-    
-    // Content pages
-    { url: `${baseUrl}/success-stories`, changeFrequency: 'weekly' as const, priority: 0.8 },
-    { url: `${baseUrl}/how-it-works`, changeFrequency: 'monthly' as const, priority: 0.7 },
-    { url: `${baseUrl}/about`, changeFrequency: 'monthly' as const, priority: 0.7 },
-    { url: `${baseUrl}/community`, changeFrequency: 'monthly' as const, priority: 0.7 },
-    { url: `${baseUrl}/testimonials`, changeFrequency: 'monthly' as const, priority: 0.6 },
-    { url: `${baseUrl}/blog`, changeFrequency: 'weekly' as const, priority: 0.7 },
-    { url: `${baseUrl}/faq`, changeFrequency: 'monthly' as const, priority: 0.6 },
-    
-    // Conversion pages
-    { url: `${baseUrl}/waitlist`, changeFrequency: 'weekly' as const, priority: 0.85 },
-    { url: `${baseUrl}/contact`, changeFrequency: 'monthly' as const, priority: 0.7 },
-    
-    // Resource pages
-    { url: `${baseUrl}/careers`, changeFrequency: 'monthly' as const, priority: 0.6 },
+  const publicRoutes = [
+    '/', '/services', '/customers', '/workers', '/businesses',
+    '/ride', '/logistics', '/housing', '/pay',
+    '/roadmap', '/about', '/founder', '/blog', '/faq',
+    '/how-it-works', '/contact', '/investors', '/privacy', '/terms'
   ];
-
-  return routes.map((route) => ({
-    url: route.url,
-    lastModified: new Date(),
-    changeFrequency: route.changeFrequency,
-    priority: route.priority,
+  const staticEntries: MetadataRoute.Sitemap = publicRoutes.map((path) => ({
+    url: baseUrl + path,
+    lastModified: new Date('2026-12-17T00:00:00.000Z'),
+    changeFrequency: path === '/' || path === '/blog' ? 'weekly' : 'monthly',
+    priority: path === '/' ? 1 : path === '/services' || path === '/businesses' ? 0.9 : 0.6
   }));
+  const articleEntries: MetadataRoute.Sitemap = blogPosts.map((post) => ({
+    url: baseUrl + '/blog/' + post.slug,
+    lastModified: new Date(post.datePublished + 'T00:00:00.000Z'),
+    changeFrequency: 'yearly',
+    priority: 0.7
+  }));
+  return [...staticEntries, ...articleEntries];
 }

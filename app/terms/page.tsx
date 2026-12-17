@@ -1,73 +1,23 @@
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Terms of Service – HANDLY',
-  description: 'The terms that govern your use of the HANDLY app and website.',
+  title: 'Terms of Service | HANDLY',
+  description: 'The terms that apply when using the HANDLY website and its marketplace features.',
+  alternates: { canonical: '/terms' },
 };
 
 const sections = [
-  {
-    title: '1. The service',
-    body: 'HANDLY is a marketplace that connects customers who need work done with independent skilled workers and businesses (“Workers”). HANDLY provides the platform — matching, messaging, payments, and ratings — but is not a party to the work agreement between customers and Workers, and does not itself provide the services listed.',
-  },
-  {
-    title: '2. Accounts',
-    body: 'You must provide accurate information when creating an account, keep your credentials secure, and be legally able to enter contracts. One person may hold a customer account, a worker account, or both. We may suspend accounts that violate these terms or put other users at risk.',
-  },
-  {
-    title: '3. Jobs, bookings, and payments',
-    body: 'Customers may book Workers instantly or post jobs for Workers to apply. Prices are set between customer and Worker — either as a stated budget or by negotiation. Payments made through HANDLY are processed by third-party payment providers. Platform fees, where applicable, are disclosed before you confirm.',
-  },
-  {
-    title: '4. Worker obligations',
-    body: 'Workers agree to represent their skills honestly, show up as agreed, and perform work with reasonable care and skill. Workers are independent contractors, not employees or agents of HANDLY.',
-  },
-  {
-    title: '5. Ratings and conduct',
-    body: 'Ratings and reviews must be honest and based on real experience. Harassment, fraud, off-platform payment circumvention, and illegal activity are prohibited and grounds for removal.',
-  },
-  {
-    title: '6. Disputes',
-    body: 'If something goes wrong, contact support and we will assist in mediating between the parties. HANDLY is not liable for the quality of work performed by Workers, but we take marketplace safety seriously and act on verified complaints.',
-  },
-  {
-    title: '7. Liability',
-    body: 'The platform is provided “as is”. To the maximum extent permitted by law, HANDLY’s liability arising out of your use of the service is limited to the fees you paid to HANDLY in the preceding three months.',
-  },
-  {
-    title: '8. Changes & contact',
-    body: 'We may update these terms as the service evolves; continued use after changes constitutes acceptance. Questions? Contact us at support@handly.africa.',
-  },
+  { title: '1. The HANDLY platform', body: 'HANDLY provides a digital marketplace where customers can discover service providers, explore business profiles and browse products listed by businesses. HANDLY provides the platform and related discovery or transaction tools; it does not automatically become the provider of a listed service or product.' },
+  { title: '2. Accounts and roles', body: 'You must provide accurate information, protect your login details and use the platform lawfully. A person may use HANDLY as a customer and may apply for additional roles, such as service provider or business, subject to the onboarding and approval requirements for those roles. Role-specific access is subject to permissions and checks.' },
+  { title: '3. Listings, services and products', body: 'Service providers and businesses are responsible for ensuring that their profiles, claims, prices, availability, service descriptions and product listings are accurate and lawful. Customers should review listings and clarify important details with the provider or seller before proceeding.' },
+  { title: '4. Enquiries, jobs and agreements', body: 'Customers and service providers or sellers are responsible for agreeing the scope, price, timing, delivery or completion conditions for a particular transaction. Any terms displayed during an in-app booking or transaction also apply to that flow. Do not assume every listing includes instant booking or platform-managed fulfilment.' },
+  { title: '5. Payments and escrow-supported transactions', body: 'Payment options depend on the feature and transaction type. Where an escrow-supported flow is offered, review the payment amount, fees, hold and release conditions, cancellation, refund and dispute terms shown in the app before confirming. HANDLY does not promise that every transaction is covered by the same protection or dispute process.' },
+  { title: '6. User conduct and platform safety', body: 'Users must not misrepresent identity, skills, products or availability; post unlawful or misleading listings; harass other users; misuse another person’s information; or attempt to circumvent applicable platform or payment conditions. HANDLY may restrict content or accounts where there are credible safety, fraud or policy concerns.' },
+  { title: '7. Disputes and support', body: 'For an issue involving a listing, enquiry or eligible transaction, contact HANDLY support using the current support channel. The assistance available depends on the transaction type and the terms presented when the transaction was made.' },
+  { title: '8. Planned services', body: 'HANDLY Ride, HANDLY Logistics, HANDLY Housing and HANDLY Pay are planned modules. They are not available as live services unless and until HANDLY announces a launch and makes the relevant features accessible.' },
+  { title: '9. Changes and contact', body: 'These terms may be updated as HANDLY changes. The latest version will be published on this page. Questions about these terms can be sent to handlysupport@gmail.com.' },
 ];
 
 export default function TermsPage() {
-  return (
-    <div className="bg-white">
-      <section className="pt-40 pb-16 lg:pt-48">
-        <div className="max-w-3xl mx-auto px-6 lg:px-8">
-          <p className="text-sm font-semibold text-handly-600 uppercase tracking-widest mb-6">Legal</p>
-          <h1 className="text-5xl sm:text-6xl font-bold text-gray-900 tracking-tight leading-[1.05] mb-6">
-            Terms of Service
-          </h1>
-          <p className="text-gray-400 text-sm">Last updated: July 2026</p>
-        </div>
-      </section>
-
-      <section className="pb-28">
-        <div className="max-w-3xl mx-auto px-6 lg:px-8">
-          <p className="text-lg text-gray-600 leading-relaxed mb-14">
-            These terms govern your use of the HANDLY app and website. By creating an account or using the service you agree to them.
-          </p>
-          <div className="space-y-12">
-            {sections.map((s) => (
-              <div key={s.title}>
-                <h2 className="text-xl font-bold text-gray-900 mb-3">{s.title}</h2>
-                <p className="text-[15px] text-gray-500 leading-relaxed">{s.body}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-    </div>
-  );
+  return <main className="bg-white"><section className="px-6 pb-12 pt-36 lg:px-8 lg:pt-44"><div className="mx-auto max-w-3xl"><p className="text-sm font-bold uppercase tracking-[0.18em] text-emerald-700">Legal information</p><h1 className="mt-5 text-5xl font-bold tracking-tight text-gray-900 sm:text-6xl">Terms of Service</h1><p className="mt-5 text-sm text-gray-400">Updated: 17 December 2026</p><p className="mt-8 text-lg leading-relaxed text-gray-600">These terms describe the general rules for using HANDLY’s website and marketplace. Feature-specific terms shown during a booking, listing or transaction may also apply.</p></div></section><section className="mx-auto max-w-3xl px-6 pb-24 lg:px-8"><div className="space-y-10">{sections.map(section=><section key={section.title}><h2 className="text-xl font-bold text-gray-900">{section.title}</h2><p className="mt-3 text-[15px] leading-relaxed text-gray-600">{section.body}</p></section>)}</div><p className="mt-12 rounded-2xl bg-amber-50 p-5 text-sm leading-relaxed text-amber-900">These terms are working website copy and require legal review against HANDLY’s actual operating model, payment arrangements and applicable Nigerian laws before being relied on as final contractual terms.</p></section></main>;
 }

@@ -1,5 +1,4 @@
 import { permanentRedirect } from 'next/navigation';
-
-export default function Page() {
-  permanentRedirect('/success-stories');
+export default function TestimonialsPage() {
+  permanentRedirect('/blog');
 }

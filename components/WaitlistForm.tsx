@@ -71,7 +71,7 @@ export default function WaitlistForm({ defaultType, onSuccess }: WaitlistFormPro
         return r.json();
       }),
       fetch('/api/handly/compliance', { signal: controller.signal }).then(async (r) => {
-        if (!r.ok) throw new Error('Could not load the worker agreement.');
+        if (!r.ok) throw new Error('Could not load the service-provider agreement.');
         return r.json();
       }),
     ])
@@ -136,7 +136,7 @@ export default function WaitlistForm({ defaultType, onSuccess }: WaitlistFormPro
         return;
       }
       if (!complianceAccepted) {
-        setError('You must accept the worker compliance agreement.');
+        setError('You must accept the service-provider agreement.');
         return;
       }
       const missing = selectedCategory.signupFields.find(
@@ -233,7 +233,7 @@ export default function WaitlistForm({ defaultType, onSuccess }: WaitlistFormPro
         </p>
         <p className="mt-3 text-sm text-handly-700">
           {role === 'worker'
-            ? 'Your worker profile will remain pending until the required verification and review steps are completed.'
+            ? 'Your service-provider profile will remain pending until the required verification and review steps are completed.'
             : 'Keep your login details safe. You can now continue with HANDLY.'}
         </p>
         <a href="/account" className="mt-5 inline-flex items-center justify-center gap-2 rounded-lg bg-handly-600 px-5 py-3 text-sm font-semibold text-white hover:bg-handly-700">
@@ -256,7 +256,7 @@ export default function WaitlistForm({ defaultType, onSuccess }: WaitlistFormPro
                 onClick={() => { setRole(item); setError(''); }}
                 className={`rounded-lg border px-2 py-3 text-sm font-semibold capitalize transition-colors ${role === item ? 'border-handly-600 bg-handly-50 text-handly-800' : 'border-gray-200 text-gray-600 hover:border-handly-300'}`}
               >
-                {item}
+                {item === 'worker' ? 'Service provider' : item === 'customer' ? 'Customer' : 'Business'}
               </button>
             ))}
           </div>
@@ -344,11 +344,11 @@ export default function WaitlistForm({ defaultType, onSuccess }: WaitlistFormPro
             </select>
           </div>
           <div className="rounded-xl border border-gray-200 bg-gray-50 p-4">
-            <p className="text-sm font-semibold text-gray-900">{compliance?.title || 'Worker compliance agreement'}</p>
+            <p className="text-sm font-semibold text-gray-900">{compliance?.title || 'Service-provider agreement'}</p>
             {compliance?.text && <p className="mt-2 max-h-36 overflow-y-auto whitespace-pre-wrap text-xs leading-5 text-gray-600">{compliance.text}</p>}
             <label className="mt-3 flex items-start gap-3 text-sm text-gray-700">
               <input type="checkbox" checked={complianceAccepted} onChange={(e) => setComplianceAccepted(e.target.checked)} className="mt-1" />
-              <span>I have read and agree to the HANDLY worker compliance agreement. *</span>
+              <span>I have read and agree to the HANDLY service-provider agreement. *</span>
             </label>
           </div>
         </>

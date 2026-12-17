@@ -1,151 +1,37 @@
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, Plus } from 'lucide-react';
+import { getFAQSchema } from '@/lib/schema';
 
 export const metadata: Metadata = {
-  title: 'FAQ – HANDLY',
-  description: 'Answers to common questions about hiring, working, and growing a business on HANDLY.',
+  title: 'HANDLY FAQs | Services, Businesses, Products and Payments',
+  description: 'Answers about HANDLY’s live service-provider and business marketplace, product listings, nearby discovery, escrow-supported payments and planned ecosystem modules.',
+  alternates: { canonical: '/faq' },
 };
 
 const sections = [
-  {
-    title: 'General',
-    items: [
-      {
-        q: 'What is HANDLY?',
-        a: 'HANDLY is Africa\'s trusted marketplace connecting customers with verified skilled workers, artisans, and businesses. We make it simple to find work, hire help, and get things done.',
-      },
-      {
-        q: 'Is HANDLY available in my country?',
-        a: 'HANDLY is launching across Africa, starting with Nigeria. We\'re expanding to more countries soon — join the waitlist to be notified when we launch in your region.',
-      },
-      {
-        q: 'How much does HANDLY cost?',
-        a: 'Browsing and posting jobs is free. HANDLY takes a small commission on completed work — no subscriptions, no hidden fees.',
-      },
-    ],
-  },
-  {
-    title: 'For Customers',
-    items: [
-      {
-        q: 'How do I hire someone on HANDLY?',
-        a: 'Post a job or browse verified professionals, review their profiles and ratings, and hire the one that fits. You communicate, track progress, and pay — all inside HANDLY.',
-      },
-      {
-        q: 'How are payments handled?',
-        a: 'Payments are held securely and released when the work is complete. We support cards, bank transfers, and mobile money.',
-      },
-      {
-        q: 'What if I\'m not satisfied with the work?',
-        a: 'You can request revisions, work it out with the professional, or escalate to our support team. Our dispute resolution process protects both sides.',
-      },
-    ],
-  },
-  {
-    title: 'For Workers',
-    items: [
-      {
-        q: 'How do I get started?',
-        a: 'Download the app, build your profile with your skills and portfolio, and set your rates. Once verified, you can browse and apply for jobs that match your expertise.',
-      },
-      {
-        q: 'How much can I earn?',
-        a: 'You set your own rates and keep what you earn minus a small platform commission. Your earnings depend on your skills, your prices, and how many jobs you take.',
-      },
-      {
-        q: 'When do I get paid?',
-        a: 'Payments are released after job completion, with fast weekly withdrawals to your bank account or mobile money.',
-      },
-    ],
-  },
-  {
-    title: 'For Businesses',
-    items: [
-      {
-        q: 'How can HANDLY help my business?',
-        a: 'List your services where thousands of customers are already searching. Manage orders from a simple dashboard and grow through reviews and repeat customers.',
-      },
-      {
-        q: 'Is there an enterprise plan?',
-        a: 'Yes — we offer business plans with team management, bulk hiring, and priority support. Contact us to learn about enterprise solutions.',
-      },
-    ],
-  },
+  { title: 'About HANDLY', items: [
+    { q: 'What is HANDLY?', a: 'HANDLY is a Nigerian-first digital marketplace where people can discover service providers, explore local businesses and browse products listed by businesses. The wider ecosystem is planned to expand in stages.' },
+    { q: 'What is available on HANDLY today?', a: 'The current focus is the service-provider marketplace and the business marketplace. Businesses can present what they do and list products. Nearby discovery and escrow-supported payment flows are key parts of the current experience for eligible transactions.' },
+    { q: 'Is HANDLY available across Africa?', a: 'HANDLY is being built with a wider African opportunity in view, starting from Nigeria. Availability depends on the services and supply in each location; do not assume every category is available in every city.' },
+  ]},
+  { title: 'For customers', items: [
+    { q: 'How do I find a service provider?', a: 'Choose the service you need, explore available provider profiles around your selected location, review the information shown and contact or request a provider through the available app flow.' },
+    { q: 'Can I discover businesses and buy products?', a: 'Yes. HANDLY’s business marketplace lets businesses present their offerings and list products for customers to discover. Check each listing for its description, price, seller information and the available way to complete a purchase.' },
+    { q: 'How does escrow-supported payment work?', a: 'For eligible transactions, HANDLY supports an escrow-style payment flow intended to make payment and completion expectations clearer. The exact hold, release, refund and dispute conditions depend on the transaction terms shown in the app. Read those terms before paying.' },
+  ]},
+  { title: 'For service providers and businesses', items: [
+    { q: 'How can I join as a service provider?', a: 'Create an account and select the service-provider role. Complete the information and any verification steps requested in the app, then keep your skills, service area and availability details current.' },
+    { q: 'Can my business list both services and products?', a: 'Yes. A business can use its profile to explain its services and showcase products. Product details should be accurate and include clear photos, descriptions and prices where requested.' },
+    { q: 'Can one person use HANDLY in more than one way?', a: 'HANDLY’s product direction supports people using one account for customer activity and additional approved roles, such as service provider or business. Access to role-specific tools depends on onboarding and permissions.' },
+  ]},
+  { title: 'Planned services', items: [
+    { q: 'Are Ride, Logistics, Housing and Pay live now?', a: 'No. HANDLY Ride, HANDLY Logistics, HANDLY Housing and HANDLY Pay are planned modules. They are marked as coming soon and should not be treated as available services until HANDLY announces their launch.' },
+    { q: 'When will the planned modules launch?', a: 'No public launch dates are being promised here. Availability will depend on product readiness, operating partners, security and applicable regulatory requirements.' },
+  ]},
 ];
 
 export default function FAQPage() {
-  return (
-    <div className="bg-white">
-      {/* Hero */}
-      <section className="pt-40 pb-16 lg:pt-48">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <p className="text-sm font-semibold text-handly-600 uppercase tracking-widest mb-6">Support</p>
-            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-gray-900 tracking-tight leading-[1.05] mb-8">
-              Questions, answered.
-            </h1>
-            <p className="text-lg sm:text-xl text-gray-500 leading-relaxed max-w-2xl">
-              Everything you need to know about HANDLY. Can’t find what you’re looking for?{' '}
-              <Link href="/contact" className="text-handly-600 font-semibold hover:text-handly-700">
-                Talk to us
-              </Link>
-              .
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ sections */}
-      <section className="pb-28">
-        <div className="max-w-3xl mx-auto px-6 lg:px-8">
-          {sections.map((section) => (
-            <div key={section.title} className="mb-16">
-              <h2 className="text-sm font-semibold text-handly-600 uppercase tracking-widest mb-6">
-                {section.title}
-              </h2>
-              <div className="divide-y divide-gray-900/5 border-y border-gray-900/5">
-                {section.items.map((item) => (
-                  <details key={item.q} className="group py-6">
-                    <summary className="flex items-center justify-between gap-6 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
-                      <span className="text-lg font-semibold text-gray-900">{item.q}</span>
-                      <Plus
-                        size={20}
-                        className="shrink-0 text-gray-400 transition-transform duration-300 group-open:rotate-45"
-                      />
-                    </summary>
-                    <p className="mt-4 text-[15px] text-gray-500 leading-relaxed max-w-2xl">{item.a}</p>
-                  </details>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="pb-28">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="relative overflow-hidden rounded-[2.5rem] bg-handly-900 px-8 py-20 sm:px-16 text-center">
-            <div className="absolute inset-0 bg-gradient-to-br from-handly-800 via-handly-900 to-[#031a17]" />
-            <div className="relative max-w-2xl mx-auto">
-              <h2 className="text-4xl sm:text-5xl font-bold text-white tracking-tight mb-6">
-                Still have questions?
-              </h2>
-              <p className="text-lg text-handly-100/80 mb-10">
-                Our team responds within one business day.
-              </p>
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-white text-gray-900 rounded-full font-semibold hover:bg-handly-50 transition-all duration-300 hover:scale-[1.03] shadow-lg shadow-black/10"
-              >
-                Contact Us
-                <ArrowRight size={18} />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
-  );
+  const faqSchema = getFAQSchema(sections.flatMap(section => section.items).map(item => ({ question: item.q, answer: item.a })));
+  return <main className="bg-white"><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} /><section className="px-6 pb-14 pt-36 lg:px-8 lg:pt-44"><div className="mx-auto max-w-7xl"><p className="text-sm font-bold uppercase tracking-[0.18em] text-emerald-700">Help centre</p><h1 className="mt-5 max-w-3xl text-5xl font-bold tracking-tight sm:text-6xl">Questions about HANDLY.</h1><p className="mt-6 max-w-2xl text-lg leading-relaxed text-gray-600">Understand what is live today, how the marketplace works and which services are still planned.</p></div></section><section className="mx-auto max-w-4xl px-6 pb-24 lg:px-8">{sections.map(section=><div key={section.title} className="mb-14"><h2 className="mb-5 text-sm font-bold uppercase tracking-[0.18em] text-emerald-700">{section.title}</h2><div className="divide-y divide-gray-200 border-y border-gray-200">{section.items.map(item=><details key={item.q} className="group py-6"><summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-semibold text-gray-900 [&::-webkit-details-marker]:hidden"><span>{item.q}</span><Plus size={20} className="shrink-0 text-gray-400 transition-transform group-open:rotate-45"/></summary><p className="mt-4 max-w-3xl text-[15px] leading-relaxed text-gray-600">{item.a}</p></details>)}</div></div>)}<div className="rounded-2xl bg-emerald-50 p-7"><h2 className="text-xl font-bold">Need more help?</h2><p className="mt-2 text-sm leading-relaxed text-gray-600">Contact the HANDLY team for questions about accounts, listings, payments or support.</p><Link href="/contact" className="mt-5 inline-flex items-center gap-2 font-semibold text-emerald-800">Contact support <ArrowRight size={17}/></Link></div></section></main>;
 }

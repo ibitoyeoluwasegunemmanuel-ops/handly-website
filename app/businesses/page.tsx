@@ -1,152 +1,20 @@
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, Store, LayoutDashboard, TrendingUp } from 'lucide-react';
+import { ArrowRight, MapPin, Package, Store, Tags, Users } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'For Businesses – Grow with HANDLY',
-  description: 'Create a business profile and present your services to customers using HANDLY.',
+  title: 'List Your Business and Products | HANDLY',
+  description: 'Discover local businesses and product sellers on HANDLY. Create a business presence, showcase your services and list products for nearby customers.',
+  alternates: { canonical: '/businesses' },
 };
 
+const categories = ['Fashion and accessories', 'Electronics and gadgets', 'Food and groceries', 'Home and living', 'Beauty and personal care', 'Repairs and professional services'];
+
 export default function BusinessesPage() {
-  return (
-    <div className="bg-white">
-      {/* Hero */}
-      <section className="pt-40 pb-24 lg:pt-48 lg:pb-28">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <p className="text-sm font-semibold text-handly-600 uppercase tracking-widest mb-6">For Businesses</p>
-            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-gray-900 tracking-tight leading-[1.05] mb-8">
-              More customers.
-              <br />
-              <span className="text-handly-600">Less hustle.</span>
-            </h1>
-            <p className="text-lg sm:text-xl text-gray-500 leading-relaxed max-w-2xl mb-10">
-              Present your business, services, and contact information through HANDLY.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Link
-                href="/waitlist"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-handly-600 text-white rounded-full font-semibold hover:bg-handly-700 transition-all duration-300 hover:scale-[1.03] active:scale-[0.98]"
-              >
-                List Your Business
-                <ArrowRight size={18} />
-              </Link>
-              <Link
-                href="/how-it-works"
-                className="inline-flex items-center justify-center px-7 py-3.5 rounded-full font-semibold text-gray-900 border border-gray-200 hover:border-gray-900 transition-colors"
-              >
-                See How It Works
-              </Link>
-            </div>
-
-            <div className="flex gap-14 mt-16 pt-10 border-t border-gray-900/5">
-              <div>
-                <p className="text-3xl font-bold text-gray-900 tracking-tight">Your</p>
-                <p className="text-sm text-gray-500 mt-1">Services</p>
-              </div>
-              <div>
-                <p className="text-3xl font-bold text-gray-900 tracking-tight">Local</p>
-                <p className="text-sm text-gray-500 mt-1">Discovery</p>
-              </div>
-              <div>
-                <p className="text-3xl font-bold text-gray-900 tracking-tight">Profile</p>
-                <p className="text-sm text-gray-500 mt-1">Information</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Benefits */}
-      <section className="py-28 bg-gray-50/70">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="max-w-2xl mb-16">
-            <h2 className="text-4xl sm:text-5xl font-bold text-gray-900 tracking-tight">
-              Simple tools built to help you grow.
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-16">
-            {[
-              {
-                icon: <Store size={22} className="text-handly-600" />,
-                title: 'Reach local customers',
-                desc: 'Get discovered by customers in your area actively searching for what you offer.',
-              },
-              {
-                icon: <LayoutDashboard size={22} className="text-handly-600" />,
-                title: 'Run it from one place',
-                desc: 'Manage orders, chat with customers, and track your performance from a simple dashboard.',
-              },
-              {
-                icon: <TrendingUp size={22} className="text-handly-600" />,
-                title: 'Grow without limits',
-                desc: 'Scale from a side hustle to a full operation. Reviews and repeat customers compound.',
-              },
-            ].map((item) => (
-              <div key={item.title}>
-                <div className="w-12 h-12 rounded-2xl bg-white border border-gray-900/5 flex items-center justify-center mb-6">
-                  {item.icon}
-                </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-3">{item.title}</h3>
-                <p className="text-[15px] text-gray-500 leading-relaxed">{item.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* How it works */}
-      <section className="py-28">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="max-w-2xl mb-16">
-            <p className="text-sm font-semibold text-handly-600 uppercase tracking-widest mb-4">How it works</p>
-            <h2 className="text-4xl sm:text-5xl font-bold text-gray-900 tracking-tight">
-              Listed in four steps.
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12">
-            {[
-              { num: '01', title: 'Create your profile', desc: 'Add your business info, photos, and services.' },
-              { num: '02', title: 'Get discovered', desc: 'Customers find you through search and categories.' },
-              { num: '03', title: 'Receive orders', desc: 'Requests come straight to your dashboard.' },
-              { num: '04', title: 'Grow your reputation', desc: 'Great service earns reviews and repeat business.' },
-            ].map((step) => (
-              <div key={step.num}>
-                <p className="text-sm font-bold text-handly-600 mb-5">{step.num}</p>
-                <div className="h-px bg-gray-900/10 mb-7" />
-                <h3 className="text-lg font-bold text-gray-900 mb-3">{step.title}</h3>
-                <p className="text-[15px] text-gray-500 leading-relaxed">{step.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="pb-28">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="relative overflow-hidden rounded-[2.5rem] bg-handly-900 px-8 py-20 sm:px-16 text-center">
-            <div className="absolute inset-0 bg-gradient-to-br from-handly-800 via-handly-900 to-[#031a17]" />
-            <div className="relative max-w-2xl mx-auto">
-              <h2 className="text-4xl sm:text-5xl font-bold text-white tracking-tight mb-6">
-                Ready to grow your business?
-              </h2>
-              <p className="text-lg text-handly-100/80 mb-10">
-                Get your profile live today and start reaching new customers.
-              </p>
-              <Link
-                href="/waitlist"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-white text-gray-900 rounded-full font-semibold hover:bg-handly-50 transition-all duration-300 hover:scale-[1.03] shadow-lg shadow-black/10"
-              >
-                List Your Business
-                <ArrowRight size={18} />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
-  );
+  return <main className="bg-white">
+    <section className="bg-[#102d25] px-6 pb-20 pt-36 text-white lg:px-8 lg:pb-24 lg:pt-44"><div className="mx-auto max-w-7xl"><p className="text-sm font-bold uppercase tracking-[0.18em] text-emerald-200">Businesses and local commerce · Live</p><div className="mt-5 max-w-3xl"><h1 className="text-5xl font-bold leading-tight tracking-tight sm:text-6xl">Give your business a place to be discovered.</h1><p className="mt-6 text-lg leading-relaxed text-emerald-50/80">HANDLY helps customers find businesses and gives business owners a place to present what they offer. Businesses can showcase services and list products—bringing local discovery and online product listings together.</p></div><div className="mt-9 flex flex-col gap-3 sm:flex-row"><Link href="/waitlist" className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-4 font-semibold text-[#102d25]">Create a business account <ArrowRight size={18}/></Link><Link href="/services" className="inline-flex items-center justify-center rounded-full border border-white/30 px-7 py-4 font-semibold text-white hover:bg-white/10">Browse service providers</Link></div></div></section>
+    <section className="mx-auto grid max-w-7xl gap-12 px-6 py-20 lg:grid-cols-[0.9fr_1.1fr] lg:px-8"><div><p className="text-sm font-bold uppercase tracking-[0.18em] text-emerald-700">For business owners</p><h2 className="mt-4 text-3xl font-bold tracking-tight">More than a business directory.</h2><p className="mt-5 leading-relaxed text-gray-600">Use a business profile to tell customers what your business does, where it operates and what it sells. Product listings make it possible to present individual items in a familiar marketplace format, similar to classified platforms.</p></div><div className="grid gap-4 sm:grid-cols-2"><div className="rounded-2xl border border-gray-200 p-6"><Store size={23} className="text-emerald-700"/><h3 className="mt-4 font-bold">Business profiles</h3><p className="mt-2 text-sm leading-relaxed text-gray-600">Present your business, category, location and contact information.</p></div><div className="rounded-2xl border border-gray-200 p-6"><Package size={23} className="text-emerald-700"/><h3 className="mt-4 font-bold">Product listings</h3><p className="mt-2 text-sm leading-relaxed text-gray-600">Show products with photos, descriptions and prices for customers to discover.</p></div><div className="rounded-2xl border border-gray-200 p-6"><MapPin size={23} className="text-emerald-700"/><h3 className="mt-4 font-bold">Local discovery</h3><p className="mt-2 text-sm leading-relaxed text-gray-600">Help people find relevant businesses and sellers around their area.</p></div><div className="rounded-2xl border border-gray-200 p-6"><Tags size={23} className="text-emerald-700"/><h3 className="mt-4 font-bold">Services and offers</h3><p className="mt-2 text-sm leading-relaxed text-gray-600">Showcase services as well as goods, so customers understand the full range of what you offer.</p></div></div></section>
+    <section className="bg-gray-50 py-20"><div className="mx-auto max-w-7xl px-6 lg:px-8"><h2 className="max-w-2xl text-3xl font-bold tracking-tight">A broad range of local businesses can be discovered.</h2><p className="mt-4 max-w-2xl leading-relaxed text-gray-600">These are examples of the types of businesses and products that can fit the marketplace. Availability depends on the listings published by businesses in each location.</p><div className="mt-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{categories.map(category=><div key={category} className="flex items-center gap-3 rounded-xl bg-white p-5 text-sm font-semibold text-gray-800"><Users size={18} className="text-emerald-700"/>{category}</div>)}</div></div></section>
+    <section className="mx-auto max-w-7xl px-6 py-20 lg:px-8"><div className="rounded-3xl bg-emerald-50 p-8 sm:p-12"><h2 className="text-3xl font-bold tracking-tight">Ready to put your business in front of customers?</h2><p className="mt-4 max-w-2xl leading-relaxed text-gray-700">Create your HANDLY business account and start building your presence. Review the in-app listing requirements and transaction terms before publishing.</p><Link href="/waitlist" className="mt-7 inline-flex items-center gap-2 font-semibold text-emerald-800">Get started <ArrowRight size={17}/></Link></div></section>
+  </main>;
 }
