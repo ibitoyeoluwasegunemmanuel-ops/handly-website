@@ -1,107 +1,95 @@
 import { Metadata } from 'next';
+import { Mail, MessageCircle } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Contact Us - HANDLY',
-  description: 'Get in touch with the HANDLY team.',
+  title: 'Contact – HANDLY',
+  description: 'Contact HANDLY support by email or WhatsApp.',
 };
+
+const whatsappUrl = 'https://wa.me/2349076530908';
+
+const channels = [
+  {
+    icon: <Mail size={20} className="text-handly-600" />,
+    title: 'Email Support',
+    desc: 'Send us your questions, feedback, or partnership enquiries.',
+    value: 'handlysupport@gmail.com',
+    href: 'mailto:handlysupport@gmail.com',
+  },
+  {
+    icon: <MessageCircle size={20} className="text-handly-600" />,
+    title: 'WhatsApp Support',
+    desc: 'Chat directly with the HANDLY support team.',
+    value: '+234 907 653 0908',
+    href: whatsappUrl,
+  },
+];
 
 export default function ContactPage() {
   return (
-    <div>
-      {/* Hero */}
-      <section className="bg-gradient-to-b from-blue-50 to-white py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">Contact Us</h1>
-          <p className="text-xl text-gray-600">We'd love to hear from you</p>
-        </div>
-      </section>
+    <div className="bg-white">
+      <section className="pt-40 pb-28 lg:pt-48">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-20">
+            {/* Left */}
+            <div>
+              <p className="text-sm font-semibold text-handly-600 uppercase tracking-widest mb-6">Contact</p>
+              <h1 className="text-5xl sm:text-6xl font-bold text-gray-900 tracking-tight leading-[1.05] mb-8">
+                Let's talk.
+              </h1>
+              <p className="text-lg text-gray-500 leading-relaxed max-w-md mb-14">
+                Questions or need help? Contact the HANDLY team by email or WhatsApp.
+              </p>
 
-      {/* Contact Options */}
-      <section className="py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
-            {[
-              {
-                icon: '📧',
-                title: 'Email',
-                description: 'hello@handly.africa',
-                action: 'mailto:hello@handly.africa',
-              },
-              {
-                icon: '💬',
-                title: 'WhatsApp',
-                description: 'Chat with us on WhatsApp',
-                action: process.env.NEXT_PUBLIC_WHATSAPP_LINK || '#',
-              },
-              {
-                icon: '🌐',
-                title: 'Twitter',
-                description: '@handlyafrica',
-                action: process.env.NEXT_PUBLIC_TWITTER_LINK || '#',
-              },
-            ].map((item, index) => (
-              <a
-                key={index}
-                href={item.action}
-                target={item.action.startsWith('mailto') ? undefined : '_blank'}
-                rel={item.action.startsWith('mailto') ? undefined : 'noopener noreferrer'}
-                className="bg-white p-8 rounded-lg border border-gray-200 hover:shadow-lg transition-shadow text-center"
-              >
-                <div className="text-4xl mb-4">{item.icon}</div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-2">{item.title}</h3>
-                <p className="text-gray-600">{item.description}</p>
-              </a>
-            ))}
-          </div>
+              <div className="space-y-8">
+                {channels.map((c) => (
+                  <div key={c.title} className="flex gap-5">
+                    <div className="w-11 h-11 rounded-2xl bg-handly-50 flex items-center justify-center shrink-0">
+                      {c.icon}
+                    </div>
+                    <div>
+                      <h3 className="text-[15px] font-bold text-gray-900">{c.title}</h3>
+                      <p className="text-sm text-gray-500 mt-0.5 mb-1.5">{c.desc}</p>
+                      <a href={c.href} className="text-sm font-semibold text-handly-600 hover:text-handly-700 transition-colors">
+                        {c.value}
+                      </a>
+                    </div>
+                  </div>
+                ))}
+              </div>
 
-          {/* Contact Form */}
-          <div className="bg-white p-8 rounded-lg border border-gray-200 max-w-2xl mx-auto">
-            <h2 className="text-2xl font-bold text-gray-900 mb-6">Send us a Message</h2>
-            <form className="space-y-4">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Name</label>
-                  <input
-                    type="text"
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                    placeholder="Your name"
-                  />
+              <div className="mt-14 pt-10 border-t border-gray-900/5">
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-handly-600 px-7 py-4 text-sm font-semibold text-white transition-colors hover:bg-handly-700"
+                >
+                  <MessageCircle size={18} />
+                  Contact HANDLY on WhatsApp
+                </a>
+              </div>
+            </div>
+
+            {/* Direct contact options */}
+            <div>
+              <div className="rounded-[2rem] border border-gray-900/10 bg-gray-50 p-8 sm:p-10">
+                <h2 className="text-2xl font-bold text-gray-900">How can we help?</h2>
+                <p className="mt-3 text-gray-600 leading-relaxed">
+                  Choose the channel that works best for you. Our support team can help with account questions, jobs, worker profiles and general enquiries.
+                </p>
+                <div className="mt-8 grid gap-4">
+                  <a href="mailto:handlysupport@gmail.com" className="inline-flex items-center justify-center gap-3 rounded-xl bg-handly-600 px-6 py-4 font-semibold text-white transition-colors hover:bg-handly-700">
+                    <Mail size={19} /> Email HANDLY Support
+                  </a>
+                  <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-3 rounded-xl border border-gray-300 bg-white px-6 py-4 font-semibold text-gray-900 transition-colors hover:border-handly-600 hover:text-handly-700">
+                    <MessageCircle size={19} /> Chat on WhatsApp
+                  </a>
                 </div>
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
-                  <input
-                    type="email"
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                    placeholder="your@email.com"
-                  />
-                </div>
+                <p className="mt-6 text-sm text-gray-500">Email: handlysupport@gmail.com</p>
+                <p className="mt-1 text-sm text-gray-500">Phone / WhatsApp: +234 907 653 0908</p>
               </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Subject</label>
-                <input
-                  type="text"
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                  placeholder="What's this about?"
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Message</label>
-                <textarea
-                  rows={6}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
-                  placeholder="Your message..."
-                />
-              </div>
-
-              <button
-                type="submit"
-                className="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition-colors font-medium"
-              >
-                Send Message
-              </button>
-            </form>
+            </div>
           </div>
         </div>
       </section>

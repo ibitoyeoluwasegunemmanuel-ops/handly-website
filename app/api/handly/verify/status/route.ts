@@ -1,0 +1,16 @@
+import { NextRequest, NextResponse } from 'next/server';
+import { HANDLY_SESSION_COOKIE, handlyApiRequest } from '@/lib/handly-api';
+
+export async function GET(request: NextRequest) {
+  const token = request.cookies.get(HANDLY_SESSION_COOKIE)?.value;
+  if (!token) return NextResponse.json({ message: 'Not signed in' }, { status: 401 });
+  try {
+    const upstream = await handlyApiRequest('/auth/me/verify/status', { method: 'GET' }, token);
+    const body = await upstream.json().catch(() => ({}));
+    const response = NextResponse.json(body, { status: upstream.status });
+    if (upstream.status === 401) response.cookies.delete(HANDLY_SESSION_COOKIE);
+    return response;
+  } catch {
+    return NextResponse.json({ message: 'Unable to check verification status right now.' }, { status: 502 });
+  }
+}

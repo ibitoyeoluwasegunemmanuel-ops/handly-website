@@ -1,319 +1,69 @@
-'use client';
-
 import Link from 'next/link';
-import { ArrowRight, Zap, Users, TrendingUp, Shield, Clock, Globe, CheckCircle, Briefcase, Award } from 'lucide-react';
-import WaitlistForm from '@/components/WaitlistForm';
-import Testimonials from '@/components/Testimonials';
-import StatsCounter from '@/components/StatsCounter';
-import { useState, useEffect } from 'react';
+import { ArrowRight, MapPin, Package, ShieldCheck, ShoppingBag, Store, Wrench } from 'lucide-react';
 
-export default function Home() {
-  const [mounted, setMounted] = useState(false);
+const appStoreUrl = 'https://apps.apple.com/us/app/handly-app/id6778122913';
+const futureModules = [
+  { name: 'HANDLY Ride', description: 'A planned mobility experience for getting around.', href: '/ride', icon: '🚘' },
+  { name: 'HANDLY Logistics', description: 'A planned delivery network for parcels and goods.', href: '/logistics', icon: '📦' },
+  { name: 'HANDLY Housing', description: 'A planned property and residential rental experience.', href: '/housing', icon: '🏠' },
+  { name: 'HANDLY Pay', description: 'A planned payments and everyday bill-services layer.', href: '/pay', icon: '💳' },
+];
+const liveFeatures = [
+  { icon: Wrench, title: 'Service providers', description: 'Discover people offering practical skills and professional services.' },
+  { icon: Store, title: 'Local businesses', description: 'Explore shops, vendors and businesses across everyday categories.' },
+  { icon: ShoppingBag, title: 'Product listings', description: 'Businesses can showcase products with photos, descriptions and prices.' },
+  { icon: MapPin, title: 'Nearby discovery', description: 'Find providers and businesses around your selected location.' },
+  { icon: ShieldCheck, title: 'Escrow-supported payments', description: 'Eligible transactions can use an escrow-style payment flow with clearer payment and completion expectations.' },
+];
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+export const metadata = {
+  title: 'HANDLY | Discover Local Services, Businesses and Products',
+  description: 'Find service providers near you, discover local businesses and browse products on HANDLY. A growing Nigerian marketplace built around nearby discovery and escrow-supported transactions.',
+  alternates: { canonical: '/' },
+};
 
+export default function HomePage() {
   return (
-    <div className="bg-white">
-      {/* Hero Section - Premium Design */}
-      <section className="relative min-h-screen flex items-center overflow-hidden bg-gradient-to-br from-white via-blue-50 to-white">
-        {/* Decorative background elements */}
-        <div className="absolute top-0 right-0 w-96 h-96 bg-blue-100 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse"></div>
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-emerald-100 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse" style={{animationDelay: '2s'}}></div>
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 py-20">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            {/* Left Column */}
-            <div>
-              <div className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-50 rounded-full border border-emerald-200 mb-6 hover:shadow-lg transition-shadow">
-                <span className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></span>
-                <span className="text-emerald-700 text-sm font-semibold">Live in 15 Countries</span>
-              </div>
-
-              <h1 className="text-5xl md:text-7xl font-bold text-gray-900 mb-6 leading-tight">
-                Work Worth <span className="bg-gradient-to-r from-blue-600 to-emerald-500 bg-clip-text text-transparent">Doing</span>
-              </h1>
-
-              <p className="text-xl text-gray-600 mb-8 leading-relaxed max-w-xl">
-                HANDLY is Africa's premier talent marketplace. Connect with vetted freelancers, scale your team instantly, and get exceptional work done—without the headache.
-              </p>
-
-              <div className="flex flex-col sm:flex-row gap-4 mb-12">
-                <Link
-                  href="/waitlist"
-                  className="px-8 py-4 bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-xl hover:shadow-2xl transition-all duration-300 font-semibold flex items-center justify-center gap-2 group"
-                >
-                  Join Waitlist <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
-                </Link>
-                <Link
-                  href="/how-it-works"
-                  className="px-8 py-4 border-2 border-gray-300 text-gray-900 rounded-xl hover:border-blue-600 hover:shadow-lg transition-all duration-300 font-semibold"
-                >
-                  See How It Works
-                </Link>
-              </div>
-
-              <div className="flex items-center gap-8">
-                <div>
-                  <p className="text-sm text-gray-500 mb-1">Trusted by</p>
-                  <p className="font-semibold text-gray-900">50K+ Freelancers</p>
-                </div>
-                <div className="w-px h-12 bg-gray-200"></div>
-                <div>
-                  <p className="text-sm text-gray-500 mb-1">Active on</p>
-                  <p className="font-semibold text-gray-900">$2.5M+ Projects</p>
-                </div>
-              </div>
+    <main className="bg-white text-gray-900">
+      <section className="relative overflow-hidden bg-[#082b25] text-white">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_78%_20%,rgba(52,211,153,0.22),transparent_32%),radial-gradient(circle_at_10%_90%,rgba(16,185,129,0.14),transparent_30%)]" />
+        <div className="relative mx-auto grid max-w-7xl gap-14 px-6 pb-24 pt-36 lg:grid-cols-[1.1fr_0.9fr] lg:px-8 lg:pb-32 lg:pt-44">
+          <div className="max-w-3xl">
+            <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-emerald-200/25 bg-emerald-200/10 px-4 py-2 text-sm font-semibold text-emerald-100"><span className="h-2 w-2 rounded-full bg-emerald-300" />Live now: Services and Businesses</div>
+            <h1 className="text-5xl font-bold leading-[1.04] tracking-tight sm:text-6xl lg:text-7xl">Find help. Discover businesses. Buy from local sellers.</h1>
+            <p className="mt-7 max-w-2xl text-lg leading-relaxed text-emerald-50/80 sm:text-xl">HANDLY brings service providers, businesses and product listings into one easy-to-explore marketplace—starting in Nigeria and designed to grow across Africa.</p>
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+              <Link href="/services" className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-4 font-semibold text-[#082b25]">Explore services <ArrowRight size={18} /></Link>
+              <Link href="/businesses" className="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 px-7 py-4 font-semibold text-white hover:bg-white/10">Explore businesses</Link>
             </div>
-
-            {/* Right Column - Visual */}
-            <div className="hidden lg:block">
-              <div className="relative">
-                <div className="bg-gradient-to-br from-blue-600 to-emerald-500 rounded-3xl p-1 shadow-2xl">
-                  <div className="bg-white rounded-3xl p-8 space-y-4">
-                    <div className="h-32 bg-gradient-to-r from-blue-100 to-emerald-100 rounded-xl"></div>
-                    <div className="space-y-2">
-                      <div className="h-3 bg-gray-200 rounded w-3/4"></div>
-                      <div className="h-3 bg-gray-200 rounded w-1/2"></div>
-                    </div>
-                  </div>
-                </div>
+            <p className="mt-6 text-sm text-emerald-100/65">Ride, Logistics, Housing and Pay are planned modules—not currently advertised as live services.</p>
+          </div>
+          <div className="flex items-center justify-center">
+            <div className="w-full max-w-md rounded-[2rem] border border-white/15 bg-white/[0.08] p-5 shadow-2xl backdrop-blur">
+              <div className="flex items-center justify-between border-b border-white/10 pb-4"><div><p className="text-sm text-emerald-100/70">Explore HANDLY</p><p className="mt-1 text-lg font-bold">What are you looking for?</p></div><div className="rounded-2xl bg-emerald-300/15 p-3 text-emerald-200"><MapPin size={23} /></div></div>
+              <div className="mt-5 space-y-3">
+                <Link href="/services" className="flex items-center gap-4 rounded-2xl bg-white p-4 text-gray-900 hover:-translate-y-0.5"><span className="rounded-xl bg-emerald-50 p-3 text-emerald-700"><Wrench size={22} /></span><span className="flex-1"><strong className="block">Service providers</strong><small className="text-gray-500">Find skilled help nearby</small></span><ArrowRight size={18} className="text-gray-400" /></Link>
+                <Link href="/businesses" className="flex items-center gap-4 rounded-2xl bg-white p-4 text-gray-900 hover:-translate-y-0.5"><span className="rounded-xl bg-amber-50 p-3 text-amber-700"><ShoppingBag size={22} /></span><span className="flex-1"><strong className="block">Businesses and products</strong><small className="text-gray-500">Discover shops, sellers and offers</small></span><ArrowRight size={18} className="text-gray-400" /></Link>
+                <div className="rounded-2xl border border-dashed border-white/25 p-4"><p className="text-sm font-semibold text-emerald-100">One growing ecosystem</p><p className="mt-1 text-sm leading-relaxed text-white/65">More everyday services are planned. We’ll show each one clearly as it becomes available.</p></div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Live Traction Metrics */}
-      <section className="bg-gradient-to-r from-blue-50 to-emerald-50 py-16 border-y border-gray-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-8">
-            {[
-              { label: 'Total Users', value: '50K+', icon: '👥' },
-              { label: 'Active Workers', value: '15K+', icon: '💼' },
-              { label: 'Businesses', value: '3.2K', icon: '🏢' },
-              { label: 'Jobs Posted', value: '12.5K', icon: '📋' },
-              { label: 'Countries', value: '15', icon: '🌍' },
-            ].map((metric, i) => (
-              <div key={i} className="text-center">
-                <p className="text-3xl font-bold text-gray-900 mb-1">{metric.value}</p>
-                <p className="text-sm text-gray-600">{metric.label}</p>
-              </div>
-            ))}
-          </div>
+      <section className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
+        <div className="max-w-2xl"><p className="text-sm font-bold uppercase tracking-[0.18em] text-emerald-700">Available today</p><h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">The two marketplace experiences HANDLY is focused on now.</h2><p className="mt-5 text-lg leading-relaxed text-gray-600">Start with the things people and businesses need every day: finding service providers and making local businesses easier to discover.</p></div>
+        <div className="mt-10 grid gap-6 md:grid-cols-2">
+          <article className="rounded-3xl border border-gray-200 p-8"><div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700"><Wrench size={24} /></div><h3 className="mt-6 text-2xl font-bold">Service providers</h3><p className="mt-3 leading-relaxed text-gray-600">Find skilled people for home, personal and professional tasks. Providers can present their skills, service areas and experience; customers can discover options and make informed decisions.</p><Link href="/services" className="mt-6 inline-flex items-center gap-2 font-semibold text-emerald-700">Explore services <ArrowRight size={17} /></Link></article>
+          <article className="rounded-3xl border border-gray-200 p-8"><div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-50 text-amber-700"><Store size={24} /></div><h3 className="mt-6 text-2xl font-bold">Businesses and products</h3><p className="mt-3 leading-relaxed text-gray-600">Discover businesses across different categories. Owners can create a presence, showcase services and list products for customers to find—similar to a local online classifieds marketplace.</p><Link href="/businesses" className="mt-6 inline-flex items-center gap-2 font-semibold text-emerald-700">Explore businesses <ArrowRight size={17} /></Link></article>
         </div>
       </section>
 
-      {/* Value Proposition - Why Choose HANDLY */}
-      <section className="py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Why Leading Companies Choose HANDLY</h2>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">Build your dream team with Africa's best talent. Transparent pricing. Secure payments. Real results.</p>
-          </div>
+      <section className="bg-gray-50 py-20"><div className="mx-auto max-w-7xl px-6 lg:px-8"><div className="max-w-2xl"><p className="text-sm font-bold uppercase tracking-[0.18em] text-emerald-700">How HANDLY helps</p><h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">Discovery and transactions in one marketplace.</h2></div><div className="mt-10 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">{liveFeatures.map((feature,index)=>{const Icon=feature.icon;return <div key={feature.title} className="rounded-2xl bg-white p-7"><div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700"><Icon size={22}/></div><p className="mt-5 text-xs font-bold uppercase tracking-wider text-gray-400">0{index+1}</p><h3 className="mt-2 text-lg font-bold">{feature.title}</h3><p className="mt-2 text-sm leading-relaxed text-gray-600">{feature.description}</p></div>})}</div><p className="mt-7 max-w-4xl text-sm leading-relaxed text-gray-500">Payment availability and escrow handling can depend on the transaction type and the payment flow shown in the app. Review the displayed terms before confirming a transaction.</p></div></section>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {[
-              {
-                icon: <Zap size={28} className="text-blue-600" />,
-                title: 'Instant Matching',
-                description: 'AI-powered matching finds the perfect freelancer in minutes, not weeks.',
-                color: 'from-blue-50 to-transparent'
-              },
-              {
-                icon: <Shield size={28} className="text-emerald-500" />,
-                title: 'Secure & Safe',
-                description: 'Escrow protection, verified identities, and dispute resolution you can trust.',
-                color: 'from-emerald-50 to-transparent'
-              },
-              {
-                icon: <Clock size={28} className="text-amber-400" />,
-                title: 'On-Time Delivery',
-                description: 'Real-time tracking keeps projects on schedule with guaranteed accountability.',
-                color: 'from-amber-50 to-transparent'
-              },
-              {
-                icon: <Award size={28} className="text-blue-600" />,
-                title: 'Vetted Talent',
-                description: 'Every freelancer verified through testing, reviews, and community ratings.',
-                color: 'from-blue-50 to-transparent'
-              },
-              {
-                icon: <TrendingUp size={28} className="text-emerald-500" />,
-                title: 'Fair Pricing',
-                description: 'Transparent rates with zero hidden fees. Competitive by design.',
-                color: 'from-emerald-50 to-transparent'
-              },
-              {
-                icon: <Globe size={28} className="text-amber-400" />,
-                title: 'Pan-African',
-                description: 'Access to 50K+ professionals across 15 African countries.',
-                color: 'from-amber-50 to-transparent'
-              },
-            ].map((feature, index) => (
-              <div key={index} className={`group bg-gradient-to-br ${feature.color} p-8 rounded-2xl border border-gray-200 hover:shadow-xl hover:border-blue-300 transition-all duration-300`}>
-                <div className="mb-4 p-3 bg-white rounded-lg w-fit group-hover:scale-110 transition-transform duration-300">
-                  {feature.icon}
-                </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-3">{feature.title}</h3>
-                <p className="text-gray-600 leading-relaxed">{feature.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <section className="mx-auto max-w-7xl px-6 py-20 lg:px-8"><div className="flex flex-col justify-between gap-5 md:flex-row md:items-end"><div className="max-w-2xl"><p className="text-sm font-bold uppercase tracking-[0.18em] text-emerald-700">The wider HANDLY vision</p><h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">More connected services, introduced in stages.</h2><p className="mt-4 text-gray-600">These are planned parts of the ecosystem. They are not presented as available today.</p></div><Link href="/roadmap" className="inline-flex items-center gap-2 font-semibold text-emerald-700">View the roadmap <ArrowRight size={17}/></Link></div><div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{futureModules.map(module=><Link key={module.name} href={module.href} className="rounded-2xl border border-gray-200 p-6 transition hover:border-emerald-300 hover:shadow-sm"><div className="flex items-center justify-between"><span className="text-2xl">{module.icon}</span><span className="rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-800">Coming soon</span></div><h3 className="mt-5 font-bold">{module.name}</h3><p className="mt-2 text-sm leading-relaxed text-gray-600">{module.description}</p></Link>)}</div></section>
 
-      {/* How It Works - Premium Design */}
-      <section className="py-24 bg-gradient-to-br from-gray-50 to-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Get Started in 3 Minutes</h2>
-            <p className="text-xl text-gray-600">Simple, transparent, efficient.</p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-            {[
-              {
-                number: '01',
-                title: 'Create Profile',
-                description: 'Sign up and build your profile. Tell us your skills or what you\'re hiring for.',
-                icon: '✍️',
-              },
-              {
-                number: '02',
-                title: 'Find Your Match',
-                description: 'Browse talent or post a job. Our AI finds the perfect fit for your needs.',
-                icon: '🔍',
-              },
-              {
-                number: '03',
-                title: 'Work & Get Paid',
-                description: 'Collaborate with secure payments, milestones, and full transparency.',
-                icon: '💰',
-              },
-            ].map((step, index) => (
-              <div key={index} className="relative group">
-                <div className="bg-white p-8 rounded-2xl border border-gray-200 group-hover:shadow-xl transition-all duration-300 h-full">
-                  <div className="text-6xl font-bold text-blue-100 mb-4">{step.number}</div>
-                  <div className="text-4xl mb-4">{step.icon}</div>
-                  <h3 className="text-2xl font-bold text-gray-900 mb-3">{step.title}</h3>
-                  <p className="text-gray-600 leading-relaxed">{step.description}</p>
-                </div>
-                {index < 2 && (
-                  <div className="hidden md:block absolute top-1/2 -right-4 transform -translate-y-1/2 z-10">
-                    <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
-                      <ArrowRight size={20} className="text-white" />
-                    </div>
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-
-          <div className="text-center">
-            <Link
-              href="/how-it-works"
-              className="inline-flex items-center gap-2 text-blue-600 hover:text-blue-700 font-semibold group"
-            >
-              See Detailed Walkthrough <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Testimonials - Premium Design */}
-      <section className="py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Loved by Thousands of Freelancers & Clients</h2>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">See what freelancers and business owners say about HANDLY</p>
-          </div>
-
-          <Testimonials limit={3} />
-
-          <div className="text-center mt-16">
-            <Link
-              href="/testimonials"
-              className="inline-flex items-center gap-2 px-8 py-3 bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-xl hover:shadow-xl transition-all duration-300 font-semibold group"
-            >
-              See More Success Stories <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Investor Section */}
-      <section className="py-24 bg-gradient-to-br from-blue-50 to-emerald-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">Investor-Grade Metrics</h2>
-              <p className="text-xl text-gray-600 mb-8 leading-relaxed">
-                HANDLY is backed by real data, real growth, and real market opportunity. Our metrics prove the model works.
-              </p>
-              <div className="space-y-4 mb-8">
-                {[
-                  'Year-over-year growth: 250%',
-                  '95% freelancer satisfaction rate',
-                  'Average project turnaround: 5 days',
-                  'Net Retention Rate: 120%',
-                  'Unit Economics: LTV:CAC > 5:1'
-                ].map((item, i) => (
-                  <div key={i} className="flex items-center gap-3">
-                    <CheckCircle size={24} className="text-emerald-500 flex-shrink-0" />
-                    <span className="text-lg text-gray-700">{item}</span>
-                  </div>
-                ))}
-              </div>
-              <Link
-                href="/dashboard/investor"
-                className="inline-flex items-center gap-2 px-8 py-3 bg-blue-600 text-white rounded-xl hover:shadow-xl transition-all duration-300 font-semibold group"
-              >
-                View Investor Metrics <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
-              </Link>
-            </div>
-            <div className="bg-white rounded-3xl p-12 shadow-xl">
-              <div className="space-y-8">
-                <div className="border-l-4 border-blue-600 pl-6">
-                  <p className="text-sm text-gray-500 mb-1">Monthly Revenue</p>
-                  <p className="text-3xl font-bold text-gray-900">$250K+</p>
-                </div>
-                <div className="border-l-4 border-emerald-500 pl-6">
-                  <p className="text-sm text-gray-500 mb-1">ARR</p>
-                  <p className="text-3xl font-bold text-gray-900">$3M+</p>
-                </div>
-                <div className="border-l-4 border-amber-400 pl-6">
-                  <p className="text-sm text-gray-500 mb-1">Active Users</p>
-                  <p className="text-3xl font-bold text-gray-900">50K+</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Final CTA - Premium Design */}
-      <section className="relative py-24 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-blue-600 via-emerald-500 to-blue-600"></div>
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-0 left-1/4 w-96 h-96 bg-white rounded-full mix-blend-multiply filter blur-3xl"></div>
-          <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-white rounded-full mix-blend-multiply filter blur-3xl"></div>
-        </div>
-
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">Join Africa's Leading Talent Marketplace</h2>
-          <p className="text-xl text-white opacity-90 mb-10 max-w-2xl mx-auto leading-relaxed">
-            Get early access, exclusive perks, and be part of a movement that's transforming how Africa works.
-          </p>
-          <Link
-            href="/waitlist"
-            className="inline-flex items-center gap-2 px-10 py-4 bg-white text-blue-600 rounded-xl hover:shadow-2xl transition-all duration-300 font-bold text-lg group"
-          >
-            Claim Your Spot <ArrowRight size={24} className="group-hover:translate-x-1 transition-transform" />
-          </Link>
-        </div>
-      </section>
-    </div>
+      <section className="bg-[#082b25] py-20 text-white"><div className="mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-[1fr_auto] lg:items-center lg:px-8"><div className="max-w-3xl"><p className="text-sm font-bold uppercase tracking-[0.18em] text-emerald-200">Built from a practical starting point</p><h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">A bigger vision, built one useful service at a time.</h2><p className="mt-5 leading-relaxed text-emerald-50/75">HANDLY was founded by Ibitoye Oluwasegun Emmanuel. The product is being developed around a simple principle: make it easier for people to find services and businesses, and make it easier for local providers and sellers to be discovered.</p><Link href="/founder" className="mt-6 inline-flex items-center gap-2 font-semibold text-white hover:text-emerald-200">Read the founder story <ArrowRight size={17}/></Link></div><div className="flex flex-col gap-3 sm:flex-row lg:flex-col"><Link href="/waitlist" className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 font-semibold text-[#082b25]">Create an account <ArrowRight size={17}/></Link><a href={appStoreUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 px-6 py-3.5 font-semibold text-white hover:bg-white/10">View on the App Store</a></div></div></section>
+    </main>
   );
 }
