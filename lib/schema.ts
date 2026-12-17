@@ -92,3 +92,66 @@ export function getArticleSchema(article: {
     mainEntityOfPage: { '@type': 'WebPage', '@id': article.url }
   };
 }
+
+
+// Optional local business schema. Ratings are emitted only when verified source data is supplied.
+export function getLocalBusinessSchema(business: {
+  name: string;
+  description: string;
+  address: string;
+  phone?: string;
+  rating?: number;
+  reviewCount?: number;
+}) {
+  const schema: Record<string, unknown> = {
+    '@context': 'https://schema.org',
+    '@type': 'LocalBusiness',
+    name: business.name,
+    description: business.description,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: business.address
+    }
+  };
+  if (business.phone) schema.telephone = business.phone;
+  if (typeof business.rating === 'number' && typeof business.reviewCount === 'number' && business.reviewCount > 0) {
+    schema.aggregateRating = {
+      '@type': 'AggregateRating',
+      ratingValue: business.rating,
+      reviewCount: business.reviewCount
+    };
+  }
+  return schema;
+}
+
+// Optional product schema. Call only with actual listing data; do not fabricate ratings or reviews.
+export function getProductSchema(product: {
+  name: string;
+  description: string;
+  image: string;
+  price: string;
+  currency: string;
+  rating?: number;
+  reviewCount?: number;
+}) {
+  const schema: Record<string, unknown> = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: product.name,
+    description: product.description,
+    image: product.image,
+    offers: {
+      '@type': 'Offer',
+      price: product.price,
+      priceCurrency: product.currency
+    }
+  };
+  if (typeof product.rating === 'number' && typeof product.reviewCount === 'number' && product.reviewCount > 0) {
+    schema.aggregateRating = {
+      '@type': 'AggregateRating',
+      ratingValue: product.rating,
+      reviewCount: product.reviewCount
+    };
+  }
+  return schema;
+}
