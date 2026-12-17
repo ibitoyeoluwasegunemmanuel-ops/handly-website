@@ -1,3 +1,5 @@
+> **Current status (17 December 2026):** Use `https://handly-website.vercel.app/` as the current public URL for this repository. No Search Console ownership verification has been confirmed. Do not commit a placeholder verification token. Google Analytics is only active when a real `NEXT_PUBLIC_GA_ID` is configured.
+
 # Search Console & Analytics Setup Guide
 
 This guide provides step-by-step instructions for setting up Google Search Console, Bing Webmaster Tools, and Analytics.
@@ -8,7 +10,7 @@ This guide provides step-by-step instructions for setting up Google Search Conso
 1. Go to [Google Search Console](https://search.google.com/search-console)
 2. Click "Add property"
 3. Choose "URL prefix" option
-4. Enter: `https://handly.app`
+4. Enter: `https://handly-website.vercel.app`
 5. Click "Continue"
 
 ### Step 2: Verify Ownership
@@ -36,7 +38,7 @@ Choose one of these verification methods:
 
 ### Step 3: Configuration in app/layout.tsx
 
-The verification meta tag is already configured in the metadata:
+Do not assume a verification meta tag is configured. The current layout intentionally has no placeholder token. Add the real token only after receiving it from Search Console:
 ```typescript
 verification: {
   google: "YOUR_GOOGLE_VERIFICATION_CODE",
@@ -47,7 +49,7 @@ Replace `YOUR_GOOGLE_VERIFICATION_CODE` with your actual code from Google Search
 
 ### Step 4: Submit Sitemap
 1. In Search Console, go to "Sitemaps"
-2. Enter: `https://handly.app/sitemap.xml`
+2. Enter: `https://handly-website.vercel.app/sitemap.xml`
 3. Click "Submit"
 
 ### Step 5: Monitor Performance
@@ -70,14 +72,14 @@ Replace `YOUR_GOOGLE_VERIFICATION_CODE` with your actual code from Google Search
 ### Step 1: Add Site
 1. Go to [Bing Webmaster Tools](https://www.bing.com/webmasters)
 2. Click "Add a site"
-3. Enter: `https://handly.app`
+3. Enter: `https://handly-website.vercel.app`
 4. Click "Add"
 
 ### Step 2: Verify Ownership
 Choose verification method:
 
 **Option A: XML Sitemap**
-1. Enter sitemap URL: `https://handly.app/sitemap.xml`
+1. Enter sitemap URL: `https://handly-website.vercel.app/sitemap.xml`
 2. Click "Verify"
 
 **Option B: Meta Tag**
@@ -89,7 +91,7 @@ Choose verification method:
 
 ### Step 3: Submit Sitemap
 1. Go to "Sitemaps"
-2. Enter: `https://handly.app/sitemap.xml`
+2. Enter: `https://handly-website.vercel.app/sitemap.xml`
 3. Click "Submit"
 
 ### Step 4: Monitor Performance
@@ -126,7 +128,7 @@ The app is already configured for GA4 in `app/layout.tsx`:
 2. Click "Add stream"
 3. Select "Web"
 4. Enter stream name: "handly.app"
-5. Enter website URL: `https://handly.app`
+5. Enter website URL: `https://handly-website.vercel.app`
 6. Click "Create stream"
 
 ### Step 3: Get Measurement ID
@@ -200,7 +202,7 @@ Repeat for these conversion events:
 
 Create `.env.local` with:
 ```env
-NEXT_PUBLIC_SITE_URL=https://handly.app
+NEXT_PUBLIC_SITE_URL=https://handly-website.vercel.app
 NEXT_PUBLIC_GA_ID=G-XXXXXXXXXX
 NEXT_PUBLIC_APPSTORE_LINK=https://your-app-store-link
 ```
